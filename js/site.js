@@ -134,8 +134,26 @@
     var d = "M " + x0 + " " + pts[0].y;
     var cx = x0;
     var nodeXs = [x0];
+    var vias = [];
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1].y, b = pts[i].y;
+      // Detour: if the section has [data-wire-via] points (timeline balloons),
+      // jog 45 degrees over to them, run straight through, then jog back.
+      var sec = pts[i - 1].el.closest("section");
+      var viaEls = sec ? Array.prototype.slice.call(sec.querySelectorAll("[data-wire-via]")) : [];
+      if (viaEls.length) {
+        var vp = viaEls.map(function (v) {
+          var r = v.getBoundingClientRect();
+          return { el: v, x: Math.round(r.left - hostRect.left + r.width / 2) + 0.5, y: Math.round(r.top - hostRect.top + r.height / 2) };
+        });
+        var vx = vp[0].x, dx = Math.abs(vx - cx);
+        var firstY = vp[0].y, lastY = vp[vp.length - 1].y;
+        if (firstY - dx > a + 8 && lastY + dx < b - 24) {
+          d += " L " + cx + " " + (firstY - dx) + " L " + vx + " " + firstY + " L " + vx + " " + lastY + " L " + cx + " " + (lastY + dx);
+          vp.forEach(function (v) { vias.push(v); });
+          a = lastY + dx;
+        }
+      }
       var mid = Math.round(a + (b - a) * 0.5);
       var nx = cx === x0 ? x1 : x0;
       d += " L " + cx + " " + (mid - jog / 2) + " L " + nx + " " + (mid + jog / 2) + " L " + nx + " " + b;
@@ -179,7 +197,7 @@
     samples.push({ l: len, y: trace.getPointAtLength(len).y });
 
     trace.style.strokeDasharray = len + " " + len;
-    wire = { len: len, samples: samples, nodes: nodes, cutY: cutAt, cut: cutG, trace: trace, top: hostRect.top + window.scrollY };
+    wire = { len: len, samples: samples, nodes: nodes, vias: vias, cutY: cutAt, cut: cutG, trace: trace, top: hostRect.top + window.scrollY };
     drawWire();
     window.requestAnimationFrame(function () {
       window.requestAnimationFrame(function () { svg.classList.remove("is-building"); });
@@ -214,6 +232,7 @@
       n.dot.classList.toggle("is-live", live);
       n.stub.classList.toggle("is-live", live);
     });
+    wire.vias.forEach(function (v) { v.el.classList.toggle("is-live", v.y <= tipY); });
     wire.cut.classList.toggle("is-live", tipY >= wire.cutY);
   }
 

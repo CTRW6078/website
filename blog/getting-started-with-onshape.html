@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started with CAD for FTC · Cut the Red Wire</title>
+  <meta name="description" content="A beginner’s guide to Onshape for FTC teams from FTC Team 6078 Cut the Red Wire: parametric CAD, essential tools, constraints, a first project, and a free cheat sheet.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Getting Started with CAD for FTC: A Beginner’s Guide to Onshape">
+  <meta property="og:description" content="Parametric CAD basics, essential Onshape tools, a first project, and a free cheat sheet from FTC Team 6078.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261126b">
+</head>
+<body class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html#scrimmage">Scrimmage</a></li>
+          <li><a href="../index.html#robot">Robot</a></li>
+          <li><a href="../index.html#record">Record</a></li>
+                    <li><a href="../index.html#team">Team</a></li>
+          <li><a href="../index.html#outreach">Outreach</a></li>
+          <li><a href="../index.html#rookies">New Teams</a></li>
+          <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
+          <li><a href="../index.html#sponsor">Sponsors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../index.html#blog">Blog</a> <span aria-hidden="true">/</span> CAD</p>
+            <h1 class="post-title" data-wire-node>Getting Started with CAD for FTC: A Beginner’s Guide to Onshape</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 · Cut the Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-11-26">2026-11-26</time></dd></div>
+              <div><dt>Topic</dt><dd>CAD · Onshape</dd></div>
+              <div><dt>Read</dt><dd class="mono">6 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">Computer-aided design (CAD) is one of the most useful skills an FTC team can develop. It allows teams to design robots, check whether components fit together and make changes before manufacturing parts.</p>
+            <p>Through our CAD workshops, kickoff presentations and experience designing competition robots, our team has put together this guide to help students get started with Onshape.</p>
+
+            <h2 data-wire-node>Why use Onshape?</h2>
+            <p>At Cut the Red Wire, we use Onshape for parametric CAD. Onshape is a browser-based CAD platform that allows multiple team members to collaborate on the same design.</p>
+            <p>Some of its benefits for FTC teams include:</p>
+            <ul>
+              <li>Free education plans for eligible students.</li>
+              <li>Real-time collaboration between team members.</li>
+              <li>Access to designs across different computers.</li>
+              <li>Version history and design revisions.</li>
+              <li>The ability to design individual parts and complete robot assemblies.</li>
+            </ul>
+
+            <h2 data-wire-node>Understanding parametric CAD</h2>
+            <p>Parametric CAD allows you to create models using dimensions, constraints and features that can be modified throughout the design process.</p>
+            <p>For example, if you design a mounting plate and later realise that the hole spacing needs to change, you can edit the original dimensions instead of redesigning the entire part.</p>
+            <p>Our CAD cheat sheet breaks this process into five steps:</p>
+            <ol class="post-steps">
+              <li><b>Plan</b><span>Determine the purpose, dimensions and requirements of your part.</span></li>
+              <li><b>Sketch</b><span>Create a two-dimensional profile.</span></li>
+              <li><b>Constrain</b><span>Add dimensions and relationships to define the geometry.</span></li>
+              <li><b>Feature</b><span>Turn the sketch into a three-dimensional model.</span></li>
+              <li><b>Refine</b><span>Add holes, patterns, fillets and other necessary features.</span></li>
+            </ol>
+            <p>Following this process makes designs easier to modify as your robot develops throughout the season.</p>
+
+            <h2 data-wire-node>Essential Onshape tools</h2>
+            <p>When starting with CAD, focus on learning a few basic tools before moving on to more complicated features.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+                <thead><tr><th scope="col">Tool</th><th scope="col">Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>Line</td><td>Create straight edges and profiles</td></tr>
+                  <tr><td>Circle</td><td>Design holes and circular features</td></tr>
+                  <tr><td>Rectangle</td><td>Create plates and rectangular profiles</td></tr>
+                  <tr><td>Dimension</td><td>Define exact measurements</td></tr>
+                  <tr><td>Extrude</td><td>Add or remove material</td></tr>
+                  <tr><td>Fillet</td><td>Round selected edges</td></tr>
+                  <tr><td>Mirror</td><td>Create symmetrical geometry</td></tr>
+                  <tr><td>Pattern</td><td>Repeat features or geometry</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>These tools are enough to begin designing many common FTC components, including mounting plates, spacers and brackets.</p>
+
+            <h2 data-wire-node>Why constraints matter</h2>
+            <p>One of the most important concepts in parametric CAD is sketch constraints.</p>
+            <p>Constraints determine how different pieces of geometry relate to each other. For example, a concentric constraint ensures that two circles share the same centre, while an equal constraint ensures that selected features have the same size.</p>
+            <p>A fully constrained sketch prevents geometry from moving unexpectedly when other dimensions are changed.</p>
+            <p class="post-note">We recommend using meaningful constraints and dimensions instead of simply fixing every piece of geometry in place.</p>
+
+            <h2 data-wire-node>Your first CAD project</h2>
+            <p>A simple mounting plate is a good starting project for anyone learning Onshape.</p>
+            <ol class="post-procedure">
+              <li>Create a new Onshape document.</li>
+              <li>Start a sketch on the top plane.</li>
+              <li>Draw a rectangular profile.</li>
+              <li>Add dimensions to define its length and width.</li>
+              <li>Extrude the sketch to create a solid plate.</li>
+              <li>Create another sketch on the plate.</li>
+              <li>Add mounting holes and dimension their positions.</li>
+              <li>Use an extrude-remove feature to create the holes.</li>
+              <li>Change one of your original dimensions and observe how the model updates.</li>
+            </ol>
+            <p>Use measurements from an actual FTC component if you want to turn this exercise into a functional design.</p>
+
+            <h2 data-wire-node>Common CAD mistakes to avoid</h2>
+            <dl class="post-pitfalls">
+              <div><dt>Leaving sketches underconstrained</dt><dd>Undefined geometry can move unexpectedly and cause problems when you modify your design.</dd></div>
+              <div><dt>Ignoring other robot components</dt><dd>Consider the space required for electronics, motors, wiring and moving mechanisms when designing individual parts.</dd></div>
+              <div><dt>Using unnecessary features</dt><dd>Start with a simple design. Additional complexity should solve a specific problem.</dd></div>
+              <div><dt>Poor feature organisation</dt><dd>Rename important sketches and features so other team members can understand and modify your work.</dd></div>
+              <div><dt>Designing without considering revisions</dt><dd>Use named variables, stable references and meaningful dimensions so your designs can adapt throughout the season.</dd></div>
+            </dl>
+
+            <h2 data-wire-node>Free CTRW Onshape cheat sheet</h2>
+            <p>To help students learn CAD more independently, our team created an Onshape Parametric CAD Cheat Sheet.</p>
+            <p>It covers:</p>
+            <ul>
+              <li>The parametric design workflow.</li>
+              <li>Sketch tools and keyboard shortcuts.</li>
+              <li>Sketch constraints.</li>
+              <li>Common 3D modelling features.</li>
+              <li>Part Studio shortcuts.</li>
+              <li>Variables and configurations.</li>
+              <li>Recommended parametric design practices.</li>
+            </ul>
+            <p>Keep this resource open while working in Onshape. Keyboard shortcuts may vary depending on your account settings and operating system, so verify them within Onshape.</p>
+            <div class="actions post-cta">
+              <a class="btn btn-primary" href="../docs/CTRW-Onshape-CAD-Cheat-Sheet.pdf" download>Download the CTRW Onshape CAD Cheat Sheet</a>
+              <a class="resource-view" href="../docs/CTRW-Onshape-CAD-Cheat-Sheet.pdf" target="_blank" rel="noopener">Open in browser <span class="mono">(161 KB)</span></a>
+            </div>
+
+            <h2 data-wire-node>Need additional help?</h2>
+            <p>FTC Team 6078, Cut the Red Wire, is committed to making robotics education more accessible. Through our workshops and free mentorship, we aim to help teams develop the skills they need to design and build their own robots.</p>
+            <p>If your team has questions about CAD, Onshape or mechanical design, feel free to reach out to us at <a href="mailto:6078ctrw@gmail.com?subject=CAD%20question">6078ctrw@gmail.com</a>.</p>
+            <p>We would be happy to help.</p>
+
+            <p class="post-sign"><b>Cut the Red Wire · FTC Team 6078</b><span>Built to Last.</span></p>
+            <p class="post-back"><a href="../index.html#blog">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261126b" defer></script>
+</body>
+</html>
