@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=20261220nav">
+  <link rel="stylesheet" href="css/site.css?v=20261220season">
 </head>
 
 <!--
@@ -26,7 +26,7 @@
   - Robot balloons: positions were placed by eye on the render; nudge --x / --y if one is off.
 -->
 
-<body>
+<body id="start">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header" data-header>
@@ -46,28 +46,44 @@
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><details name="primary">
-            <summary>Team</summary>
+            <summary>About us</summary>
             <div class="nav-panel">
-              <a href="team.html">Who We Are</a>
-              <a href="outreach.html">Outreach</a>
+              <a href="team.html">Our team</a>
+              <a href="contact.html">Contact &amp; join</a>
             </div>
           </details></li>
           <li><details name="primary">
             <summary>Competition</summary>
             <div class="nav-panel">
-              <a href="robot.html">Robot</a>
-              <a href="record.html">Competition Record</a>
+              <a href="season.html">Current season</a>
+              <a href="record.html">Results &amp; awards</a>
+              <a href="robot.html">Rift · 2025–26</a>
             </div>
           </details></li>
           <li><details name="primary">
-            <summary>Community</summary>
+            <summary>Outreach</summary>
             <div class="nav-panel">
-              <a href="scrimmage.html">Scrimmage</a>
-              <a href="rookies.html">New Teams</a>
+              <a href="outreach.html">Community impact</a>
+              <a href="outreach.html#camps">STEM camps</a>
+              <a href="scrimmage.html">Apex scrimmage</a>
             </div>
           </details></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="sponsor.html">Sponsors</a></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="blog.html">Blog &amp; guides</a>
+              <a href="rookies.html">Starting a team</a>
+              <a href="rookies.html#cad">CAD cheat sheet</a>
+              <a href="search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="sponsor.html">Become a sponsor</a>
+              <a href="sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
         </ul>
       </nav>
     </div>
@@ -103,7 +119,8 @@
                     connector ourselves. We have been doing it since 2012.
                   </p>
                   <div class="actions">
-                    <a class="btn btn-primary" href="robot.html">See our robot, Rift</a>
+                    <a class="btn btn-primary" href="season.html">Follow our season</a>
+                    <a class="btn btn-secondary" href="team.html">Meet the team</a>
                   </div>
                 </div>
 
@@ -121,15 +138,15 @@
                     <dd>Apex, NC</dd>
                   </div>
                   <div class="tb-cell">
-                    <dt>2025–26 Record</dt>
-                    <dd class="mono">13 W · 9 L · 0 T</dd>
+                    <dt>Scrimmages · 2026–27</dt>
+                    <dd class="mono">4 W · 6 L · 0 T</dd>
                   </div>
                   <div class="tb-cell">
                     <dt>First Season</dt>
                     <dd class="mono">2012</dd>
                   </div>
                   <div class="tb-cell tb-wide">
-                    <dt>Latest Award</dt>
+                    <dt>Award highlight</dt>
                     <dd>Inspire Award · Ascend Leadership Academy Qualifier · <span class="mono">2026-02-07</span></dd>
                   </div>
                   <div class="tb-cell tb-wide">
@@ -140,6 +157,69 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 class="page-title" data-wire-node>Latest updates</h2>
+            <div class="sec-intro"><a href="season.html">Follow our 2026–27 season</a></div>
+          </div>
+          <ul class="directory">
+            <li><a href="blog.html"><span class="mono">Dec 20, 2026</span><strong>New guides for FTC teams, from gear ratios to Java</strong><span aria-hidden="true">→</span></a></li>
+            <li><a href="scrimmage.html"><span class="mono">Dec 13, 2026</span><strong>We hosted 16 teams for 18 matches in Apex</strong><span aria-hidden="true">→</span></a></li>
+            <li><a href="season.html#greensboro"><span class="mono">Dec 12, 2026</span><strong>Five practice matches in Greensboro</strong><span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 class="page-title" data-wire-node>Community impact</h2>
+            <div class="sec-intro"><p>We teach robotics at summer camps and host practice matches for local teams.</p><p class="sec-links"><a href="outreach.html">Explore our outreach</a></p></div>
+          </div>
+          <dl class="impact-list">
+            <div><dt>STEM camps in 2026</dt><dd>3 camps</dd></div>
+            <div><dt>Annual MetLife camp</dt><dd>20 campers</dd></div>
+            <div><dt>TMSA Radar Camp</dt><dd>4 weeks</dd></div>
+            <div><dt>Apex scrimmage</dt><dd>16 teams</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 class="page-title" data-wire-node>Explore Team 6078</h2>
+            <div class="sec-intro"><a href="contact.html">Get in touch</a></div>
+          </div>
+          <ul class="directory">
+            <li><a href="team.html"><span class="mono">Our team</span><strong>Meet the students behind Team 6078</strong><span aria-hidden="true">→</span></a></li>
+            <li><a href="robot.html"><span class="mono">Robot design</span><strong>Explore Rift, our 2025–26 robot</strong><span aria-hidden="true">→</span></a></li>
+            <li><a href="record.html"><span class="mono">Competition</span><strong>Browse past robots, awards and results</strong><span aria-hidden="true">→</span></a></li>
+            <li><a href="rookies.html"><span class="mono">New teams</span><strong>Plan your first FTC season</strong><span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 class="page-title" data-wire-node>Our sponsors</h2>
+            <div class="sec-intro"><a href="sponsor.html">Sponsor Team 6078</a></div>
+          </div>
+          <ul class="sponsor-logos">
+            <li><img src="img/sponsors/metlife.png?v=2" width="800" height="150" alt="MetLife" loading="lazy"></li>
+            <li><img src="img/sponsors/gobilda.svg" width="374" height="160" alt="goBILDA" loading="lazy"></li>
+            <li><img class="logo-small" src="img/sponsors/fidelity.png" width="164" height="36" alt="Fidelity Investments" loading="lazy"></li>
+            <li><img src="img/sponsors/polymaker.png" width="600" height="170" alt="Polymaker" loading="lazy"></li>
+            <li><img src="img/sponsors/best-brains.svg" width="201" height="77" alt="Best Brains Learning Centers" loading="lazy"></li>
+            <li><img src="img/sponsors/ab-photos.png" width="356" height="102" alt="Andrew Brooks Photography" loading="lazy"></li>
+            <li><img src="img/sponsors/stemarga.png" width="385" height="82" alt="Stemarga" loading="lazy"></li>
+            <li><img src="img/sponsors/dell.svg" width="1017" height="132" alt="Dell Technologies" loading="lazy"></li>
+          </ul>
         </div>
       </section>
     </main>
@@ -182,6 +262,8 @@
           <div class="fb-cell fb-meta">
             <span class="fb-label">A Team of Apex Maker Club</span>
             <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
             <span class="mono">© 2026 Cut the Red Wire</span>
           </div>
         </div>
@@ -189,6 +271,6 @@
     </footer>
   </div>
 
-  <script src="js/site.js?v=20261220nav" defer></script>
+  <script src="js/site.js?v=20261220season" defer></script>
 </body>
 </html>

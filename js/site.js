@@ -271,3 +271,31 @@
   onScrollHeader();
   buildWire();
 })();
+
+// Both the directory and guide library remain browsable without JavaScript.
+(function () {
+  var form = document.querySelector(".filters");
+  if (!form) return;
+  var results = document.querySelectorAll("[data-topic]");
+  var count = document.querySelector(".result-count");
+  var query = form.elements.q;
+  var topic = form.elements.topic;
+  function filter() {
+    var words = query.value.trim().toLowerCase().split(/\s+/);
+    var shown = 0;
+    results.forEach(function (item) {
+      var text = (item.dataset.topic + " " + item.textContent).toLowerCase();
+      item.hidden = (topic && topic.value && topic.value !== item.dataset.topic) ||
+        !words.every(function (word) { return text.includes(word); });
+      if (!item.hidden) shown++;
+    });
+    count.textContent = shown ? shown + " of " + results.length + (topic ? " guides" : " results") :
+      "No matches. Try another word or clear the filters.";
+  }
+  form.hidden = false;
+  form.addEventListener("input", filter);
+  form.addEventListener("submit", function (event) { event.preventDefault(); filter(); });
+  form.addEventListener("reset", function () { requestAnimationFrame(filter); query.focus(); });
+  window.addEventListener("pageshow", filter);
+  filter();
+})();
