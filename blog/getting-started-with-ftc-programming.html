@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started with FTC Programming: A Beginner's Guide to Java · Cut the Red Wire</title>
+  <meta name="description" content="Learn how TeleOp and Autonomous work, then write a Java program that filters small gamepad inputs without a robot.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Getting Started with FTC Programming: A Beginner's Guide to Java">
+  <meta property="og:description" content="Learn how TeleOp and Autonomous work, then write a Java program that filters small gamepad inputs without a robot.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220">
+</head>
+<body class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html#scrimmage">Scrimmage</a></li>
+          <li><a href="../index.html#robot">Robot</a></li>
+          <li><a href="../index.html#record">Record</a></li>
+                    <li><a href="../index.html#team">Team</a></li>
+          <li><a href="../index.html#outreach">Outreach</a></li>
+          <li><a href="../index.html#rookies">New Teams</a></li>
+          <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
+          <li><a href="../index.html#sponsor">Sponsors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../index.html#blog">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <h1 class="post-title" data-wire-node>Getting Started with FTC Programming: A Beginner's Guide to Java</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-20">2026-12-20</time></dd></div>
+              <div><dt>Topic</dt><dd>Programming · Java</dd></div>
+              <div><dt>Read</dt><dd class="mono">5 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">Programming is an essential part of FIRST Tech Challenge (FTC). It allows teams to control their robots, process sensor readings, respond to driver inputs and develop autonomous routines.</p>
+            <p>Learning to program an FTC robot can seem overwhelming, especially for students with little or no coding experience. This guide covers the fundamental concepts, tools and resources that rookie programmers can use to get started.</p>
+            <h2 data-wire-node>Why use Java?</h2>
+            <p>Java is one of the programming languages supported by the FTC Software Development Kit (SDK). While FTC also supports Blocks programming, Java gives students more flexibility when developing and organising their code.</p>
+            <p>Some of the benefits of using Java include:</p>
+            <ul>
+              <li>Access to the FTC SDK and its programming libraries.</li>
+              <li>Greater control over program structure.</li>
+              <li>The ability to create reusable methods and classes.</li>
+              <li>Access to open-source resources from the FTC community.</li>
+              <li>Programming skills that can be applied outside of robotics.</li>
+            </ul>
+            <p>Students do not need previous programming experience to begin learning Java.</p>
+            <h2 data-wire-node>Understanding the FTC programming environment</h2>
+            <p>Before writing code, it is important to understand the different tools and systems involved in FTC programming.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Tool</th><th scope="col">Purpose</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Android Studio</td><td>Write, organise and compile Java programs</td></tr>
+                <tr><td>FTC SDK</td><td>Provides libraries for FTC robot programming</td></tr>
+                <tr><td>Control Hub</td><td>Runs robot programs and communicates with connected hardware</td></tr>
+                <tr><td>Driver Hub</td><td>Provides the interface for selecting and running programs</td></tr>
+                <tr><td>Gamepad</td><td>Provides driver inputs during TeleOp</td></tr>
+                <tr><td>Telemetry</td><td>Displays information used to monitor and debug programs</td></tr>
+                <tr><td>GitHub</td><td>Stores code and tracks changes between versions</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Android Studio is commonly used by teams programming in Java. FTC also offers OnBot Java, a browser-based programming environment that can be useful for beginners.</p>
+            <h2 data-wire-node>Essential Java concepts</h2>
+            <p>Before moving into advanced robot programming, we recommend developing a strong understanding of basic Java concepts.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Concept</th><th scope="col">Application</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Variables</td><td>Store values and information</td></tr>
+                <tr><td>Data types</td><td>Define the type of information being stored</td></tr>
+                <tr><td>Conditionals</td><td>Make decisions based on specific conditions</td></tr>
+                <tr><td>Loops</td><td>Repeat instructions</td></tr>
+                <tr><td>Methods</td><td>Organise reusable sections of code</td></tr>
+                <tr><td>Classes</td><td>Organise related variables and methods</td></tr>
+                <tr><td>Boolean expressions</td><td>Evaluate whether conditions are true or false</td></tr>
+                <tr><td>Arrays</td><td>Store multiple related values</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Understanding these concepts makes it easier to read existing robot code, identify errors and develop new programs independently.</p>
+            <h2 data-wire-node>Understanding TeleOp and Autonomous</h2>
+            <p>FTC matches include two main programming periods: Autonomous and TeleOp.</p>
+            <p><strong>Autonomous</strong></p>
+            <p>During Autonomous, the robot operates without driver input. Teams develop programs that use predetermined instructions and may incorporate sensor feedback to complete scoring objectives.</p>
+            <p><strong>TeleOp</strong></p>
+            <p>During TeleOp, drivers control the robot using gamepads. The program processes driver inputs and determines how the robot responds.</p>
+            <p>Both periods require an understanding of Java, but they involve different approaches to programming and problem-solving.</p>
+            <h2 data-wire-node>Your first Java project</h2>
+            <p>A simple simulated gamepad input program is a good starting project for anyone learning FTC programming.</p>
+            <p>The following example introduces variables, conditionals and methods without requiring a physical robot.</p>
+            <pre><code class="language-java">public class ProgrammingPractice {
+
+    public static double applyDeadzone(double input) {
+        if (Math.abs(input) &lt; 0.05) {
+            return 0;
+        }
+
+        return input;
+    }
+
+    public static void main(String[] args) {
+        double input = 0.03;
+
+        double result = applyDeadzone(input);
+
+        System.out.println(result);
+    }
+}
+</code></pre>
+            <p>This program introduces a concept called a deadzone, which filters out small input values.</p>
+            <p>Try completing the following exercises:</p>
+            <ol class="post-procedure">
+              <li>Run the program and observe the output.</li>
+              <li>Change the input to <code>0.8</code>.</li>
+              <li>Change the input to <code>-0.4</code>.</li>
+              <li>Modify the deadzone threshold.</li>
+              <li>Add another method that performs a different calculation.</li>
+              <li>Predict the output before running each version.</li>
+            </ol>
+            <p>Exercises like these allow students to develop programming skills before moving on to supervised robot programming and testing.</p>
+            <h2 data-wire-node>Moving beyond basic Java</h2>
+            <p>Once you are comfortable with Java fundamentals, you can begin exploring more FTC-specific programming concepts.</p>
+            <p>These include:</p>
+            <ul>
+              <li>OpModes and the FTC SDK.</li>
+              <li>Hardware mapping.</li>
+              <li>Gamepad inputs.</li>
+              <li>Telemetry and debugging.</li>
+              <li>Encoders and sensor feedback.</li>
+              <li>Object-oriented programming.</li>
+              <li>Autonomous programming.</li>
+              <li>PID control.</li>
+              <li>Odometry and robot localisation.</li>
+            </ul>
+            <p>We recommend learning these concepts individually before attempting to combine them into a complete robot program.</p>
+            <h2 data-wire-node>Common programming mistakes to avoid</h2>
+            <p><strong>Copying code without understanding it</strong></p>
+            <p>Open-source code is a useful learning resource, but make sure you understand what each section does before incorporating it into your own project.</p>
+            <p><strong>Moving into advanced concepts too quickly</strong></p>
+            <p>Develop a strong understanding of Java and the FTC SDK before attempting more complicated control systems.</p>
+            <p><strong>Poor code organisation</strong></p>
+            <p>Use meaningful variable names, consistent formatting and reusable methods so other team members can understand your code.</p>
+            <p><strong>Ignoring telemetry</strong></p>
+            <p>Telemetry helps programmers understand what their programs are doing and identify unexpected behaviour.</p>
+            <p><strong>Not using version control</strong></p>
+            <p>Keeping track of code revisions allows teams to recover previous versions and identify changes that introduced errors.</p>
+            <p><strong>Changing too many things at once</strong></p>
+            <p>Make small changes and evaluate them individually. Physical robot testing should take place in a controlled environment under mentor supervision.</p>
+            <h2 data-wire-node>Free FTC programming resources</h2>
+            <p>There are several free resources available to help students learn Java and FTC programming independently.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Resource</th><th scope="col">Purpose</th></tr>
+               </thead>
+               <tbody>
+                <tr><td><a href="https://ftc-docs.firstinspires.org/">FTC Documentation</a></td><td>Official FTC programming and control system documentation</td></tr>
+                <tr><td><a href="https://github.com/FIRST-Tech-Challenge/FtcRobotController">FTC SDK</a></td><td>Official SDK and sample programs</td></tr>
+                <tr><td><a href="https://dev.java/learn/">Dev.java</a></td><td>Java programming fundamentals</td></tr>
+                <tr><td><a href="https://gm0.org/">GM0</a></td><td>Community-created FTC technical resources</td></tr>
+                <tr><td><a href="https://docs.revrobotics.com/">REV Robotics Documentation</a></td><td>Hardware and control system documentation</td></tr>
+                <tr><td><a href="https://skills.github.com/">GitHub Skills</a></td><td>Learn version control and collaboration</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>These resources can be used alongside weekly programming exercises and team training sessions.</p>
+            <h2 data-wire-node>Need additional help?</h2>
+            <p>FTC Team 6078 — Cut The Red Wire is committed to making robotics education more accessible. Through our free mentorship, we aim to help students and teams develop the technical skills they need to program their own robots.</p>
+            <p>If your team has questions about Java, the FTC SDK or robot programming, feel free to reach out to us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+            <p>We would be happy to help.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p class="post-back"><a href="../index.html#blog">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261126b" defer></script>
+</body>
+</html>

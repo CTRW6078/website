@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choosing the Right Drivetrain for Your FTC Robot · Cut the Red Wire</title>
+  <meta name="description" content="Compare tank, mecanum, X-drive and swerve by cost, movement, programming difficulty and maintenance.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Choosing the Right Drivetrain for Your FTC Robot">
+  <meta property="og:description" content="Compare tank, mecanum, X-drive and swerve by cost, movement, programming difficulty and maintenance.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220">
+</head>
+<body class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html#scrimmage">Scrimmage</a></li>
+          <li><a href="../index.html#robot">Robot</a></li>
+          <li><a href="../index.html#record">Record</a></li>
+                    <li><a href="../index.html#team">Team</a></li>
+          <li><a href="../index.html#outreach">Outreach</a></li>
+          <li><a href="../index.html#rookies">New Teams</a></li>
+          <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
+          <li><a href="../index.html#sponsor">Sponsors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../index.html#blog">Blog</a> <span aria-hidden="true">/</span> Mechanical &amp; Engineering</p>
+            <h1 class="post-title" data-wire-node>Choosing the Right Drivetrain for Your FTC Robot</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-20">2026-12-20</time></dd></div>
+              <div><dt>Topic</dt><dd>Mechanical &amp; Engineering</dd></div>
+              <div><dt>Read</dt><dd class="mono">5–6 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">Choosing a drivetrain is one of the first engineering decisions an FTC team makes each season. Your drivetrain affects how your robot moves, how much space you have for other mechanisms, and how difficult your robot is to program and maintain.</p>
+            <p><strong>Difficulty:</strong> Beginner–Intermediate</p>
+            <p>With several drivetrain options available, it can be difficult for rookie teams to decide which one to use. In this guide, FTC Team 6078 — Cut The Red Wire breaks down common drivetrain types, their advantages and disadvantages, and what teams should consider before choosing one.</p>
+            <h2 data-wire-node>1. What Is a Drivetrain?</h2>
+            <p>A drivetrain is the system responsible for moving your robot around the field. It generally consists of motors, wheels, power transmission components and a chassis that supports the rest of the robot.</p>
+            <p>A good drivetrain should provide reliable movement while meeting the requirements of the current season's game.</p>
+            <p>Before selecting a drivetrain, consider:</p>
+            <ul>
+              <li>What movements does the game require?</li>
+              <li>How much space will your other mechanisms need?</li>
+              <li>How experienced is your programming team?</li>
+              <li>What components does your team already own?</li>
+              <li>How easily can the drivetrain be maintained during competition?</li>
+            </ul>
+            <h2 data-wire-node>2. Common FTC Drivetrains</h2>
+            <h3>Tank Drive</h3>
+            <p>Tank drive is one of the simplest drivetrain configurations. The wheels on each side of the robot move together, allowing the robot to move forwards, backwards and turn.</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+              <li>Relatively simple to design and program.</li>
+              <li>Generally reliable.</li>
+              <li>Good forward traction.</li>
+              <li>Accessible for rookie teams.</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+              <li>Cannot move sideways directly.</li>
+              <li>Less manoeuvrable in confined spaces.</li>
+              <li>May require additional turning to approach scoring locations.</li>
+            </ul>
+            <p>Tank drive is worth considering for teams with limited resources or programming experience.</p>
+            <h3>Mecanum Drive</h3>
+            <p>Mecanum drive uses wheels with angled rollers that allow a robot to move forwards, backwards, sideways and diagonally, as well as rotate.</p>
+            <p>It is a popular drivetrain choice in FTC because of its ability to move in multiple directions without changing the robot's orientation.</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+              <li>Omnidirectional movement.</li>
+              <li>Easier alignment with scoring locations.</li>
+              <li>Greater manoeuvrability in confined spaces.</li>
+              <li>Widely supported by FTC programming resources.</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+              <li>More complicated programming than tank drive.</li>
+              <li>Generally lower traction in certain directions.</li>
+              <li>Performance can vary depending on weight distribution and field conditions.</li>
+              <li>Additional mechanical and programming considerations.</li>
+            </ul>
+            <p>For many FTC teams, mecanum drive offers a reasonable balance between manoeuvrability and complexity.</p>
+            <h3>X-Drive</h3>
+            <p>An X-drive uses omni wheels arranged diagonally relative to the robot's chassis. Like mecanum drive, it allows omnidirectional movement.</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+              <li>Movement in multiple directions.</li>
+              <li>Good manoeuvrability.</li>
+              <li>An alternative to mecanum wheels.</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+              <li>More complicated chassis geometry.</li>
+              <li>Can make packaging other mechanisms difficult.</li>
+              <li>Fewer standard FTC drivetrain resources compared with mecanum drive.</li>
+            </ul>
+            <p>X-drive is an interesting option for teams looking to explore alternative drivetrain designs.</p>
+            <h3>Swerve Drive</h3>
+            <p>Swerve drive uses independently steerable wheel modules, allowing the robot to change the direction of its wheels.</p>
+            <p>Although common in FRC, swerve drive is less common in FTC because of its mechanical complexity and resource requirements.</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+              <li>Omnidirectional movement.</li>
+              <li>Potential for improved traction.</li>
+              <li>Greater flexibility in wheel orientation.</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+              <li>High mechanical complexity.</li>
+              <li>More advanced programming requirements.</li>
+              <li>Greater cost and maintenance requirements.</li>
+              <li>Additional challenges related to actuator limits and available space.</li>
+            </ul>
+            <p>Swerve drive is generally better suited to experienced teams with sufficient time, resources and technical support.</p>
+            <h2 data-wire-node>3. Drivetrain Comparison</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Feature</th><th scope="col">Tank</th><th scope="col">Mecanum</th><th scope="col">X-Drive</th><th scope="col">Swerve</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Mechanical complexity</td><td>Low</td><td>Moderate</td><td>Moderate</td><td>High</td></tr>
+                <tr><td>Programming difficulty</td><td>Low</td><td>Moderate</td><td>Moderate</td><td>High</td></tr>
+                <tr><td>Sideways movement</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Relative cost</td><td>Low</td><td>Moderate</td><td>Moderate</td><td>High</td></tr>
+                <tr><td>Maintenance requirements</td><td>Low</td><td>Moderate</td><td>Moderate</td><td>High</td></tr>
+                <tr><td>Rookie friendly</td><td>High</td><td>High</td><td>Moderate</td><td>Low</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>These comparisons are general estimates. Actual performance depends on the design, components, robot weight and implementation.</p>
+            <h2 data-wire-node>4. Choosing a Drivetrain Based on the Game</h2>
+            <p>A drivetrain should be selected based on the current season's requirements.</p>
+            <p>For example, if a game requires frequent alignment with scoring locations, omnidirectional movement may be useful. If the game primarily requires travelling between locations with few obstacles, a simpler drivetrain may be sufficient.</p>
+            <p>Teams should also consider how their drivetrain affects the rest of their robot. A drivetrain that takes up too much space or requires too many resources can limit the development of other mechanisms.</p>
+            <p>Review the current FTC competition manual before finalising any design decisions.</p>
+            <h2 data-wire-node>5. Common Mistakes Rookie Teams Make</h2>
+            <h3>Overcomplicating the Design</h3>
+            <p>A complicated drivetrain can consume time that would otherwise be spent developing other parts of the robot.</p>
+            <p>Teams should consider whether the expected performance improvement justifies the additional complexity.</p>
+            <h3>Ignoring Maintenance</h3>
+            <p>Components experience wear throughout the season. Teams should consider how accessible their drivetrain components are and how easily damaged parts can be replaced by trained team members.</p>
+            <h3>Choosing Based on Other Teams</h3>
+            <p>A drivetrain that works well for a successful team may not be appropriate for every team. Differences in experience, resources, game strategy and robot design can significantly affect the outcome.</p>
+            <h3>Neglecting Programming</h3>
+            <p>Mechanical design and programming should be considered together. Both subteams should participate in drivetrain discussions early in the design process.</p>
+            <h3>Not Documenting Design Decisions</h3>
+            <p>Recording why your team selected a particular drivetrain can help future members understand the design and identify opportunities for improvement.</p>
+            <p>This documentation can also support your engineering portfolio.</p>
+            <h2 data-wire-node>6. What We Recommend for Rookie Teams</h2>
+            <p>For most rookie FTC teams, we recommend considering tank drive or mecanum drive first.</p>
+            <p>Both have established educational resources, relatively accessible components and large communities of FTC teams that can provide support.</p>
+            <p>Teams interested in more advanced drivetrain configurations can explore their designs through CAD, simulations and mentor-supervised engineering projects before committing competition resources.</p>
+            <p>The best drivetrain is the one your team can understand, maintain and use reliably throughout the season.</p>
+            <h2 data-wire-node>7. Additional Resources</h2>
+            <ul>
+              <li><a href="https://gm0.org/">Game Manual 0</a> — FTC mechanical and programming guides.</li>
+              <li><a href="https://ftc-docs.firstinspires.org/">FIRST Tech Challenge Documentation</a> — Official FTC technical resources.</li>
+              <li><a href="https://docs.revrobotics.com/">REV Robotics Documentation</a> — Hardware documentation and educational resources.</li>
+              <li><a href="https://github.com/FIRST-Tech-Challenge/FtcRobotController">FTC SDK</a> — Official FTC programming repository.</li>
+              <li><a href="https://learn.onshape.com/">Onshape Learning Center</a> — CAD and mechanical design tutorials.</li>
+            </ul>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>Choosing a drivetrain requires balancing performance, reliability, cost and complexity. Before committing to a design, discuss your options with both your mechanical and programming subteams.</p>
+            <p>If your team is struggling with drivetrain selection, mechanical design or FTC programming, feel free to reach out to us. We are always interested in sharing resources and helping other FTC teams develop their engineering skills.</p>
+            <p><strong>Contact:</strong> <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a></p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p class="post-back"><a href="../index.html#blog">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261126b" defer></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Organise Your FTC Codebase · Cut the Red Wire</title>
+  <meta name="description" content="Organise Java packages, choose consistent names and write reusable methods with examples from FTC robot software.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Organise Your FTC Codebase">
+  <meta property="og:description" content="Organise Java packages, choose consistent names and write reusable methods with examples from FTC robot software.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220">
+</head>
+<body class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html#scrimmage">Scrimmage</a></li>
+          <li><a href="../index.html#robot">Robot</a></li>
+          <li><a href="../index.html#record">Record</a></li>
+                    <li><a href="../index.html#team">Team</a></li>
+          <li><a href="../index.html#outreach">Outreach</a></li>
+          <li><a href="../index.html#rookies">New Teams</a></li>
+          <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
+          <li><a href="../index.html#sponsor">Sponsors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../index.html#blog">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <h1 class="post-title" data-wire-node>How to Organise Your FTC Codebase</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-20">2026-12-20</time></dd></div>
+              <div><dt>Topic</dt><dd>Programming</dd></div>
+              <div><dt>Read</dt><dd class="mono">3 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <h2 data-wire-node>Introduction</h2>
+            <p class="post-lede">As an FTC robot becomes more complex, its software becomes more difficult to maintain. Programmers may need to manage multiple OpModes, mathematical calculations, configuration values, diagnostic tools, and shared functions.</p>
+            <p>Without an organised structure, finding errors and introducing new features can become unnecessarily difficult.</p>
+            <p>This guide explains how FTC teams can organise their Java code.</p>
+            <h2 data-wire-node>1. Create a Clear Package Structure</h2>
+            <p>Java packages allow programmers to group related classes.</p>
+            <p>A possible FTC project structure is:</p>
+            <pre><code class="language-text">teamcode/
+├── teleop/
+├── auto/
+├── config/
+├── subsystems/
+├── utilities/
+└── diagnostics/
+</code></pre>
+            <p>Each package has a different responsibility.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Package</th><th scope="col">Purpose</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>teleop</td><td>Driver-controlled OpModes</td></tr>
+                <tr><td>auto</td><td>Autonomous OpModes</td></tr>
+                <tr><td>config</td><td>Shared configuration values</td></tr>
+                <tr><td>subsystems</td><td>Classes representing robot subsystems</td></tr>
+                <tr><td>utilities</td><td>Reusable mathematical and software functions</td></tr>
+                <tr><td>diagnostics</td><td>Diagnostic and testing programs</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Smaller teams can begin with fewer packages and expand their structure as needed.</p>
+            <h2 data-wire-node>2. Use Consistent Naming Conventions</h2>
+            <p>Java has established naming conventions that make code easier to understand.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Element</th><th scope="col">Convention</th><th scope="col">Example</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Class</td><td>PascalCase</td><td>RookieTeleOp</td></tr>
+                <tr><td>Method</td><td>camelCase</td><td>applyDeadzone()</td></tr>
+                <tr><td>Variable</td><td>camelCase</td><td>filteredInput</td></tr>
+                <tr><td>Constant</td><td>UPPER_SNAKE_CASE</td><td>DEADZONE</td></tr>
+                <tr><td>Package</td><td>Lowercase</td><td>utilities</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Consistent naming helps programmers understand the purpose of unfamiliar code.</p>
+            <h2 data-wire-node>3. Avoid Repeating Code</h2>
+            <p>If several parts of your program perform the same calculation, consider creating a reusable method.</p>
+            <p>For example, a method that filters simulated joystick inputs could be written as:</p>
+            <pre><code class="language-java">public double applyDeadzone(double input) {
+    if (Math.abs(input) &lt; 0.05) {
+        return 0;
+    }
+
+    return input;
+}
+</code></pre>
+            <p>This method can be tested independently and reused wherever input filtering is required.</p>
+            <h2 data-wire-node>4. Separate Configuration Values</h2>
+            <p>Avoid scattering numerical constants throughout your software.</p>
+            <p>For example:</p>
+            <pre><code class="language-java">public class Constants {
+
+    public static final double DEADZONE = 0.05;
+
+}
+</code></pre>
+            <p>Keeping shared configuration values in a consistent location makes changes easier to track.</p>
+            <p>However, avoid creating a complicated configuration system before your project actually needs one.</p>
+            <h2 data-wire-node>5. Use Git and GitHub</h2>
+            <p>Version control allows teams to track changes to their software over time.</p>
+            <p>Git can help programmers:</p>
+            <ul>
+              <li>Recover previous versions</li>
+              <li>Identify when an error was introduced</li>
+              <li>Review changes made by teammates</li>
+              <li>Work on separate features</li>
+              <li>Maintain a shared codebase</li>
+            </ul>
+            <p>Write commit messages that describe the actual change.</p>
+            <p>Examples include:</p>
+            <pre><code class="language-text">Add controller input telemetry
+Fix deadzone filtering
+Document configuration constants
+Add simulated input tests
+</code></pre>
+            <p>Avoid vague commit messages such as <code>stuff</code>, <code>changes</code>, or <code>fixed</code>.</p>
+            <h2 data-wire-node>6. Document Your Software</h2>
+            <p>Comments should explain decisions that are difficult to understand from the code alone.</p>
+            <p>For example:</p>
+            <pre><code class="language-java">// Ignore small simulated inputs caused by joystick drift.
+</code></pre>
+            <p>Teams should also maintain a README containing the project's purpose, development environment, package structure, and contribution guidelines.</p>
+            <p>This is especially useful when training rookie programmers.</p>
+            <h2 data-wire-node>7. Test Changes Individually</h2>
+            <p>Making several unrelated changes at once makes debugging more difficult.</p>
+            <p>Develop individual functions, verify their expected outputs, and use telemetry or simulated data to identify unexpected behaviour.</p>
+            <p>Physical hardware testing should follow the team's established safety procedures and mentor supervision.</p>
+            <h2 data-wire-node>8. Avoid Overengineering</h2>
+            <p>Object-oriented programming can improve code organisation, but creating unnecessary classes and abstractions can make a small project harder to understand.</p>
+            <p>Begin with a structure that matches your team's experience and project requirements.</p>
+            <p>Add complexity when there is a clear reason for it.</p>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>An organised codebase makes it easier for experienced programmers to collaborate and for rookie programmers to learn.</p>
+            <p>Consistent naming, reusable methods, documentation, and version control can save considerable development time throughout an FTC season.</p>
+            <p>For questions about FTC programming, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p class="post-back"><a href="../index.html#blog">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261126b" defer></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding Gear Ratios in Robotics · Cut the Red Wire</title>
+  <meta name="description" content="Calculate gear ratios from tooth counts, compare speed and torque at 100 RPM and see how two stages combine into a 6:1 reduction.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Understanding Gear Ratios in Robotics">
+  <meta property="og:description" content="Calculate gear ratios from tooth counts, compare speed and torque at 100 RPM and see how two stages combine into a 6:1 reduction.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220">
+</head>
+<body class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html#scrimmage">Scrimmage</a></li>
+          <li><a href="../index.html#robot">Robot</a></li>
+          <li><a href="../index.html#record">Record</a></li>
+                    <li><a href="../index.html#team">Team</a></li>
+          <li><a href="../index.html#outreach">Outreach</a></li>
+          <li><a href="../index.html#rookies">New Teams</a></li>
+          <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
+          <li><a href="../index.html#sponsor">Sponsors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../index.html#blog">Blog</a> <span aria-hidden="true">/</span> Mechanical &amp; Engineering</p>
+            <h1 class="post-title" data-wire-node>Understanding Gear Ratios in Robotics</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-20">2026-12-20</time></dd></div>
+              <div><dt>Topic</dt><dd>Mechanical &amp; Engineering</dd></div>
+              <div><dt>Read</dt><dd class="mono">3 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <h2 data-wire-node>Introduction</h2>
+            <p class="post-lede">Gear ratios are a fundamental mechanical engineering concept used throughout robotics.</p>
+            <p>Understanding gear ratios helps students explain the relationship between rotational speed, torque, and mechanical advantage.</p>
+            <p>This guide introduces the mathematics behind gear ratios using theoretical examples.</p>
+            <h2 data-wire-node>1. What Is a Gear Ratio?</h2>
+            <p>A gear ratio describes the relationship between the rotational motion of two gears.</p>
+            <p>When two gears interact, their relative sizes determine how their rotational speeds compare.</p>
+            <p>A common way to express the ratio is:</p>
+            <div class="table-scroll"><math display="block"><mtext>Gear Ratio</mtext><mo>=</mo><mfrac><mtext>Driven Gear Teeth</mtext><mtext>Driving Gear Teeth</mtext></mfrac></math></div>
+
+            <p>The driving gear provides the input, while the driven gear receives the motion.</p>
+            <h2 data-wire-node>2. Understanding Gear Reduction</h2>
+            <p>Consider a theoretical gear pair with a driving gear containing 20 teeth and a driven gear containing 40 teeth.</p>
+            <div class="table-scroll"><math display="block"><mtext>Gear Ratio</mtext><mo>=</mo><mfrac><mn>40</mn><mn>20</mn></mfrac><mo>=</mo><mn>2</mn></math></div>
+
+            <p>This represents a 2:1 reduction.</p>
+            <p>In an ideal system, the driven gear rotates once for every two rotations of the driving gear.</p>
+            <h2 data-wire-node>3. Understanding Rotational Speed</h2>
+            <p>Rotational speed is commonly measured in revolutions per minute, or RPM.</p>
+            <p>For an ideal gear reduction:</p>
+            <div class="table-scroll"><math display="block"><mtext>Output RPM</mtext><mo>=</mo><mfrac><mtext>Input RPM</mtext><mtext>Gear Ratio</mtext></mfrac></math></div>
+
+            <p>Suppose a simulated system has an input speed of 100 RPM and a 2:1 reduction.</p>
+            <div class="table-scroll"><math display="block"><mtext>Output RPM</mtext><mo>=</mo><mfrac><mn>100</mn><mn>2</mn></mfrac><mo>=</mo><mn>50</mn></math></div>
+
+            <p>The theoretical output speed is 50 RPM.</p>
+            <h2 data-wire-node>4. Understanding Torque</h2>
+            <p>Torque describes the turning effect of a force around an axis.</p>
+            <p>Its basic relationship is:</p>
+            <div class="table-scroll"><math display="block"><mi>τ</mi><mo>=</mo><mi>F</mi><mi>r</mi><mi>sin</mi><mo>(</mo><mi>θ</mi><mo>)</mo></math></div>
+
+            <p>Where:</p>
+            <ul>
+              <li><var>τ</var> represents torque.</li>
+              <li><var>F</var> represents force.</li>
+              <li><var>r</var> represents the distance from the rotational axis.</li>
+              <li><var>θ</var> represents the angle between the force and the lever arm.</li>
+            </ul>
+            <p>In an ideal gear reduction, output torque increases as output speed decreases. Actual systems experience losses caused by friction and other factors.</p>
+            <h2 data-wire-node>5. Comparing Theoretical Gear Ratios</h2>
+            <p>The following table uses a hypothetical input speed of 100 RPM.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Gear ratio</th><th scope="col">Theoretical output speed</th><th scope="col">Ideal torque multiplier</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>1:1</td><td>100 RPM</td><td>1×</td></tr>
+                <tr><td>2:1</td><td>50 RPM</td><td>2×</td></tr>
+                <tr><td>4:1</td><td>25 RPM</td><td>4×</td></tr>
+                <tr><td>5:1</td><td>20 RPM</td><td>5×</td></tr>
+                <tr><td>10:1</td><td>10 RPM</td><td>10×</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>These calculations assume ideal conditions and do not account for mechanical losses or component limitations.</p>
+            <h2 data-wire-node>6. Understanding Compound Gear Ratios</h2>
+            <p>A compound gear system contains multiple stages.</p>
+            <p>The overall theoretical gear ratio is calculated by multiplying the individual stage ratios.</p>
+            <p>For example:</p>
+            <div class="table-scroll"><math display="block"><msub><mi>R</mi><mtext>total</mtext></msub><mo>=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>×</mo><msub><mi>R</mi><mn>2</mn></msub></math></div>
+
+            <p>If one stage has a ratio of 2:1 and another has a ratio of 3:1:</p>
+            <div class="table-scroll"><math display="block"><msub><mi>R</mi><mtext>total</mtext></msub><mo>=</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></math></div>
+
+            <p>The overall theoretical reduction is 6:1.</p>
+            <h2 data-wire-node>7. Mechanical Efficiency</h2>
+            <p>Real mechanical systems are not perfectly efficient.</p>
+            <p>Energy losses can occur because of friction, deformation, bearing resistance, and other mechanical effects.</p>
+            <p>Efficiency describes the relationship between useful output power and input power.</p>
+            <div class="table-scroll"><math display="block"><mi>η</mi><mo>=</mo><mfrac><msub><mi>P</mi><mtext>output</mtext></msub><msub><mi>P</mi><mtext>input</mtext></msub></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></math></div>
+
+            <p>This explains why theoretical calculations do not always match experimental measurements.</p>
+            <h2 data-wire-node>8. Common Misconceptions</h2>
+            <dl class="post-pitfalls">
+              <div><dt>A larger gear ratio creates additional power.</dt><dd>Gearing changes the relationship between speed and torque. It does not create energy.</dd></div>
+              <div><dt>Theoretical and actual results are identical.</dt><dd>Real systems experience losses and operate under varying conditions.</dd></div>
+              <div><dt>RPM and torque measure the same thing.</dt><dd>RPM measures rotational speed, while torque measures the turning effect of a force.</dd></div>
+            </dl>
+
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>Gear ratios help explain how mechanical systems transfer rotational motion and exchange speed for torque.</p>
+            <p>Understanding these concepts provides a foundation for studying mechanical engineering, physics, and robotics.</p>
+            <p>Students can explore gear ratios through CAD models, mathematical simulations, and mentor-supervised educational demonstrations.</p>
+            <p>For questions about FTC engineering education, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p class="post-back"><a href="../index.html#blog">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261126b" defer></script>
+</body>
+</html>

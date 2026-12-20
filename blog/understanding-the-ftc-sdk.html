@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding the FTC SDK: A Beginner’s Guide · Cut the Red Wire</title>
+  <meta name="description" content="Explore the TeamCode module, compare OpMode and LinearOpMode, and learn how to display telemetry on the Driver Station.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Understanding the FTC SDK: A Beginner’s Guide">
+  <meta property="og:description" content="Explore the TeamCode module, compare OpMode and LinearOpMode, and learn how to display telemetry on the Driver Station.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220">
+</head>
+<body class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html#scrimmage">Scrimmage</a></li>
+          <li><a href="../index.html#robot">Robot</a></li>
+          <li><a href="../index.html#record">Record</a></li>
+                    <li><a href="../index.html#team">Team</a></li>
+          <li><a href="../index.html#outreach">Outreach</a></li>
+          <li><a href="../index.html#rookies">New Teams</a></li>
+          <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
+          <li><a href="../index.html#sponsor">Sponsors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../index.html#blog">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <h1 class="post-title" data-wire-node>Understanding the FTC SDK: A Beginner’s Guide</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-20">2026-12-20</time></dd></div>
+              <div><dt>Topic</dt><dd>Programming · FTC SDK</dd></div>
+              <div><dt>Read</dt><dd class="mono">4 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">Learning Java is an important part of FTC programming, but understanding Java alone is not enough to develop FTC software. Teams also need to understand the FIRST Tech Challenge Software Development Kit, commonly known as the FTC SDK.</p>
+            <p>This guide introduces the main components of the SDK and explains how they fit together.</p>
+            <h2 data-wire-node>What Is the FTC SDK?</h2>
+            <p>The FTC SDK is a collection of software libraries, interfaces, examples, and development tools that allows teams to develop applications for the FTC control system.</p>
+            <p>It provides existing functionality for communicating with controllers, reading sensors, displaying telemetry, and interacting with robot hardware.</p>
+            <p>Teams using Java can develop their software in Android Studio.</p>
+            <h2 data-wire-node>Understanding the Project Structure</h2>
+            <p>When opening the FTC SDK in Android Studio, programmers will encounter two important modules.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Module</th><th scope="col">Purpose</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>FtcRobotController</td><td>Contains the Robot Controller application and supporting code</td></tr>
+                <tr><td>TeamCode</td><td>Contains the team's own robot programs</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Most student-written Java code belongs in TeamCode.</p>
+            <p>Teams should avoid modifying SDK files unnecessarily because doing so can complicate future SDK updates.</p>
+            <h2 data-wire-node>What Is an OpMode?</h2>
+            <p>An OpMode is a program that can be selected through the FTC Driver Station.</p>
+            <p>There are two common categories:</p>
+            <ul>
+              <li>TeleOp: Programs associated with driver-controlled operation.</li>
+              <li>Autonomous: Programs associated with autonomous operation.</li>
+            </ul>
+            <p>The SDK also provides two main approaches to writing OpModes: OpMode and LinearOpMode.</p>
+            <h2 data-wire-node>OpMode vs. LinearOpMode</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Feature</th><th scope="col">OpMode</th><th scope="col">LinearOpMode</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Structure</td><td>Separate lifecycle methods</td><td>One main runOpMode method</td></tr>
+                <tr><td>Programming style</td><td>Iterative</td><td>Sequential</td></tr>
+                <tr><td>Common use</td><td>TeleOp</td><td>TeleOp and autonomous</td></tr>
+                <tr><td>Beginner accessibility</td><td>Requires understanding several methods</td><td>Often easier to follow initially</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Both approaches are supported by the FTC SDK.</p>
+            <h2 data-wire-node>Understanding Telemetry</h2>
+            <p>Telemetry is one of the most useful debugging tools available to FTC programmers.</p>
+            <p>It allows programmers to display information on the Driver Station, including program status, controller readings, calculated values, and diagnostic information.</p>
+            <p>Here is a simple example:</p>
+            <pre><code class="language-java">telemetry.addData(&quot;Status&quot;, &quot;Initialized&quot;);
+telemetry.update();
+</code></pre>
+            <p>The first statement adds information to telemetry. The second updates the displayed information.</p>
+            <p>Telemetry helps programmers understand what their software is doing instead of relying entirely on observations.</p>
+            <h2 data-wire-node>Understanding Hardware Mapping</h2>
+            <p>Hardware mapping associates software variables with devices listed in the robot's hardware configuration.</p>
+            <p>Each configured device has a name. The SDK uses these names to identify the corresponding devices.</p>
+            <p>An important detail is that hardware names are case-sensitive. A configuration named <code>frontLeft</code> is different from one named <code>FrontLeft</code>.</p>
+            <p>Consistent naming helps reduce configuration errors and makes code easier for other programmers to understand.</p>
+            <p>Physical hardware integration should be performed with appropriate mentor supervision and established team safety procedures.</p>
+            <h2 data-wire-node>Understanding Java Interfaces</h2>
+            <p>The SDK provides interfaces and classes representing different hardware categories.</p>
+            <p>Examples include:</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Interface or class</th><th scope="col">General purpose</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>DcMotor</td><td>DC motor interface</td></tr>
+                <tr><td>DcMotorEx</td><td>Extended motor interface</td></tr>
+                <tr><td>Servo</td><td>Servo interface</td></tr>
+                <tr><td>DigitalChannel</td><td>Digital input and output</td></tr>
+                <tr><td>IMU</td><td>Orientation information</td></tr>
+                <tr><td>DistanceSensor</td><td>Distance measurements</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Programmers should consult the SDK documentation to understand which methods are supported by each device.</p>
+            <h2 data-wire-node>Organising Your Code</h2>
+            <p>As a team's software grows, keeping everything inside one Java file becomes difficult.</p>
+            <p>A possible package structure is:</p>
+            <pre><code class="language-text">TeamCode
+└── teamcode
+    ├── teleop
+    ├── auto
+    ├── config
+    ├── subsystems
+    └── utilities
+</code></pre>
+            <p>Separating code by responsibility makes it easier to maintain and allows multiple programmers to work on different parts of a project.</p>
+            <h2 data-wire-node>Common Beginner Mistakes</h2>
+            <ul>
+              <li>Writing all software in one large class</li>
+              <li>Using inconsistent hardware names</li>
+              <li>Ignoring compiler warnings</li>
+              <li>Copying code without understanding it</li>
+              <li>Forgetting to use telemetry</li>
+              <li>Making several changes before testing</li>
+              <li>Failing to document important decisions</li>
+            </ul>
+            <p>Learning to identify and resolve errors is a normal part of software development.</p>
+            <h2 data-wire-node>Recommended Learning Resources</h2>
+            <ul>
+              <li>Official FIRST FTC documentation</li>
+              <li>FTC Robot Controller GitHub repository</li>
+              <li>Android Studio documentation</li>
+              <li>Java documentation</li>
+              <li>Game Manual 0</li>
+            </ul>
+            <p>Always check that tutorials are compatible with your team's SDK version and current control system.</p>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>The FTC SDK provides the foundation for FTC software development. Understanding its structure, lifecycle, interfaces, and debugging tools will make learning more advanced programming concepts easier.</p>
+            <p>Start with small programs, test individual concepts, and gradually develop your team's software.</p>
+            <p>For questions about FTC programming and rookie training, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p class="post-back"><a href="../index.html#blog">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261126b" defer></script>
+</body>
+</html>
