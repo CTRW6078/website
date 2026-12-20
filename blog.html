@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Cut the Red Wire · FTC 6078</title>
+  <meta name="description" content="FIRST Tech Challenge Team 6078 from Apex, North Carolina. Students designing, cutting, and wiring competition robots since 2012.">
+  <meta name="theme-color" content="#F3F3F0">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog · Cut the Red Wire · FTC 6078">
+  <meta property="og:description" content="Students designing, cutting, and wiring competition robots in Apex, North Carolina since 2012.">
+  <meta property="og:image" content="img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=20261220nav">
+</head>
+
+<!--
+  STILL TO FILL
+  - Robot balloons: positions were placed by eye on the render; nudge --x / --y if one is off.
+-->
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>Team</summary>
+            <div class="nav-panel">
+              <a href="team.html">Who We Are</a>
+              <a href="outreach.html">Outreach</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="robot.html">Robot</a>
+              <a href="record.html">Competition Record</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Community</summary>
+            <div class="nav-panel">
+              <a href="scrimmage.html">Scrimmage</a>
+              <a href="rookies.html">New Teams</a>
+            </div>
+          </details></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="sponsor.html">Sponsors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <section class="section blog" id="blog" aria-labelledby="blog-title">
+        <div class="wrap">
+          <div class="sec-head">
+            <h1 class="page-title" id="blog-title" data-wire-node>Blog</h1>
+            <div class="sec-intro">
+              <p>Guides and notes from our workshops, written for students and teams who are just getting started.</p>
+            </div>
+          </div>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/understanding-gear-ratios-in-robotics.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>Mechanical &amp; Engineering</span><span>3 min read</span>
+              </div>
+              <h3>Understanding Gear Ratios in Robotics</h3>
+              <p>Calculate gear ratios from tooth counts, compare speed and torque at 100 RPM and see how two stages combine into a 6:1 reduction.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/organising-your-ftc-codebase.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>Programming</span><span>3 min read</span>
+              </div>
+              <h3>How to Organise Your FTC Codebase</h3>
+              <p>Organise Java packages, choose consistent names and write reusable methods with examples from FTC robot software.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/finding-engineering-mentors-for-ftc.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>Mentorship &amp; Outreach</span><span>3 min read</span>
+              </div>
+              <h3>How to Find Engineering Mentors for Your FTC Team</h3>
+              <p>Identify the expertise your team needs, adapt a sample outreach email and track follow-ups with potential mentors.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/hosting-an-ftc-scrimmage.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>Outreach · Events</span><span>3 min read</span>
+              </div>
+              <h3>How to Host an FTC Scrimmage</h3>
+              <p>Plan your own scrimmage with a sample schedule, a budget checklist and volunteer roles drawn from our 16-team event in Apex.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/understanding-the-ftc-sdk.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>Programming · FTC SDK</span><span>4 min read</span>
+              </div>
+              <h3>Understanding the FTC SDK: A Beginner’s Guide</h3>
+              <p>Explore the TeamCode module, compare OpMode and LinearOpMode, and learn how to display telemetry on the Driver Station.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/starting-an-ftc-team.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>New teams</span><span>3 min read</span>
+              </div>
+              <h3>How to Start an FTC Team: A First-Season Guide for Rookies</h3>
+              <p>Plan your first FTC season with a sample timeline, a breakdown of team roles and advice on setting goals, finding mentors and choosing what your robot should do.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/getting-started-with-ftc-programming.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>Programming · Java</span><span>5 min read</span>
+              </div>
+              <h3>Getting Started with FTC Programming: A Beginner's Guide to Java</h3>
+              <p>Learn how TeleOp and Autonomous work, then write a Java program that filters small gamepad inputs without a robot.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/training-rookie-members.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>Team training</span><span>5 min read</span>
+              </div>
+              <h3>How to Train Rookie Members on an FTC Team</h3>
+              <p>Use a six-week programming schedule, hands-on projects and peer mentorship to help new members contribute to your team.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/choosing-an-ftc-drivetrain.html">
+              <div class="post-card-meta mono">
+                <span>2026-12-20</span><span>Mechanical &amp; Engineering</span><span>5–6 min read</span>
+              </div>
+              <h3>Choosing the Right Drivetrain for Your FTC Robot</h3>
+              <p>Compare tank, mecanum, X-drive and swerve by cost, movement, programming difficulty and maintenance.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+
+          <article class="post-card">
+            <a class="post-card-link" href="blog/getting-started-with-onshape.html">
+              <div class="post-card-meta mono">
+                <span>2026-11-26</span><span>CAD · Onshape</span><span>6 min read</span>
+              </div>
+              <h3>Getting Started with CAD for FTC: A Beginner’s Guide to Onshape</h3>
+              <p>Why we use Onshape, how parametric CAD works, the eight tools to learn first, why constraints matter, a first mounting-plate project, and the mistakes to avoid.</p>
+              <span class="post-card-more">Read the guide</span>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/site.js?v=20261220nav" defer></script>
+</body>
+</html>

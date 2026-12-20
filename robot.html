@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot · Cut the Red Wire · FTC 6078</title>
+  <meta name="description" content="FIRST Tech Challenge Team 6078 from Apex, North Carolina. Students designing, cutting, and wiring competition robots since 2012.">
+  <meta name="theme-color" content="#F3F3F0">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Robot · Cut the Red Wire · FTC 6078">
+  <meta property="og:description" content="Students designing, cutting, and wiring competition robots in Apex, North Carolina since 2012.">
+  <meta property="og:image" content="img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=20261220nav">
+</head>
+
+<!--
+  STILL TO FILL
+  - Robot balloons: positions were placed by eye on the render; nudge --x / --y if one is off.
+-->
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>Team</summary>
+            <div class="nav-panel">
+              <a href="team.html">Who We Are</a>
+              <a href="outreach.html">Outreach</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="robot.html" aria-current="page">Robot</a>
+              <a href="record.html">Competition Record</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Community</summary>
+            <div class="nav-panel">
+              <a href="scrimmage.html">Scrimmage</a>
+              <a href="rookies.html">New Teams</a>
+            </div>
+          </details></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="sponsor.html">Sponsors</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <section class="band-ink robot" id="robot" aria-labelledby="robot-title">
+        <div class="wrap">
+          <div class="sec-head">
+            <h1 class="page-title" id="robot-title" data-wire-node>Rift · 2025–26</h1>
+            <div class="sec-intro">
+              <p>
+                Our robot for DECODE, the 2025–26 <em>FIRST</em> Tech Challenge game.
+                Its signature mechanism is a clutch power take-off that shifts drive power
+                to the endgame climb. Select a numbered balloon to find its subsystem in the list.
+              </p>
+            </div>
+          </div>
+
+          <div class="robot-grid">
+            <figure class="robot-figure">
+              <div class="dim" aria-hidden="true">
+                <i class="dim-arrow dim-arrow-l"></i>
+                <span class="dim-label">18.00 in · 457.2 mm · starting size limit</span>
+                <i class="dim-arrow dim-arrow-r"></i>
+              </div>
+              <div class="photo robot-photo">
+                <img src="img/photos/robot-render.jpg" width="1457" height="1093"
+                     alt="Onshape render of Rift, the 2025–26 Cut the Red Wire robot">
+                <!-- Move balloons by editing --x / --y (percent of the image) to point at each part. -->
+                                <button class="balloon" type="button" style="--x:21%; --y:72%" data-item="1" aria-label="Part 1" aria-describedby="bom-1">1</button>
+                <button class="balloon" type="button" style="--x:40%; --y:83%" data-item="2" aria-label="Part 2" aria-describedby="bom-2">2</button>
+                <button class="balloon" type="button" style="--x:69%; --y:55%" data-item="3" aria-label="Part 3" aria-describedby="bom-3">3</button>
+                <button class="balloon" type="button" style="--x:53%; --y:36%" data-item="4" aria-label="Part 4" aria-describedby="bom-4">4</button>
+                <button class="balloon" type="button" style="--x:32%; --y:13%" data-item="5" aria-label="Part 5" aria-describedby="bom-5">5</button>
+              </div>
+              <p class="robot-pick" aria-live="polite" data-robot-pick></p>
+              <figcaption class="robot-caption">
+                <span>View: Isometric · Onshape Render</span>
+              </figcaption>
+            </figure>
+
+            <div class="bom">
+              <table class="table table-ink">
+                <caption class="visually-hidden">Rift subsystems</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">Subsystem</th>
+                    <th scope="col">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="bom-1" data-item="1" tabindex="0">
+                    <td class="mono" data-label="Item">1</td>
+                    <td data-label="Subsystem">Chassis</td>
+                    <td data-label="Notes">Pocketed side plates, cut by Fabworks</td>
+                  </tr>
+                  <tr id="bom-2" data-item="2" tabindex="0">
+                    <td class="mono" data-label="Item">2</td>
+                    <td data-label="Subsystem">Drivetrain and PTO Climb</td>
+                    <td data-label="Notes">A clutch PTO shifts drive power to the endgame climb</td>
+                  </tr>
+                  <tr id="bom-3" data-item="3" tabindex="0">
+                    <td class="mono" data-label="Item">3</td>
+                    <td data-label="Subsystem">Intake</td>
+                    <td data-label="Notes">Multi-roller intake for artifacts</td>
+                  </tr>
+                  <tr id="bom-4" data-item="4" tabindex="0">
+                    <td class="mono" data-label="Item">4</td>
+                    <td data-label="Subsystem">Launcher</td>
+                    <td data-label="Notes">Scores artifacts into the goal</td>
+                  </tr>
+                  <tr id="bom-5" data-item="5" tabindex="0">
+                    <td class="mono" data-label="Item">5</td>
+                    <td data-label="Subsystem">Vision</td>
+                    <td data-label="Notes">Limelight camera on the top mast</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="bom-tools">Designed in Onshape · autonomous paths with Pedro Pathing · plates by Fabworks</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/site.js?v=20261220nav" defer></script>
+</body>
+</html>

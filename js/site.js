@@ -1,7 +1,7 @@
 /* Cut the Red Wire · FTC 6078 · site behavior
    1. Mobile nav toggle
    2. Header condenses after scrolling
-   3. Current-section highlight in the nav
+   3. Legacy section links
    4. Balloon <-> parts-list highlighting
    5. The red wire: routed down the left gutter, drawn as you scroll */
 
@@ -15,10 +15,22 @@
   var toggle = document.querySelector("[data-nav-toggle]");
   var nav = document.querySelector("[data-nav]");
   function setNav(open) {
+    if (!open) closeMenus();
     header.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
   }
+  function closeMenus(except) {
+    nav.querySelectorAll("details[open]").forEach(function (menu) {
+      if (menu !== except) menu.open = false;
+    });
+  }
   if (toggle && nav) {
+    function dismiss(event) {
+      closeMenus(event.target.closest("details"));
+      if (!header.contains(event.target)) setNav(false);
+    }
+    document.addEventListener("click", dismiss);
+    document.addEventListener("focusin", dismiss);
     toggle.addEventListener("click", function () {
       setNav(toggle.getAttribute("aria-expanded") !== "true");
     });
@@ -26,7 +38,12 @@
       if (e.target.closest("a")) setNav(false);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && header.classList.contains("is-open")) {
+      if (e.key !== "Escape") return;
+      var menu = nav.querySelector("details[open]");
+      if (menu) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      } else if (header.classList.contains("is-open")) {
         setNav(false);
         toggle.focus();
       }
@@ -38,24 +55,16 @@
     header.classList.toggle("is-condensed", window.scrollY > 24);
   }
 
-  /* ---------- 3. current section in nav ---------- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav ul a[href^="#"]'));
-  var sections = navLinks
-    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
-    .filter(Boolean);
-  if ("IntersectionObserver" in window && sections.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var id = "#" + entry.target.id;
-        navLinks.forEach(function (a) {
-          if (a.getAttribute("href") === id) a.setAttribute("aria-current", "true");
-          else a.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach(function (s) { io.observe(s); });
+  // Preserve bookmarks from the single-page site.
+  function followSection() {
+    var section = location.hash.slice(1);
+    if (document.querySelector(".hero") &&
+        /^(scrimmage|robot|record|team|outreach|rookies|blog|sponsor)$/.test(section)) {
+      location.replace(section + ".html");
+    }
   }
+  followSection();
+  window.addEventListener("hashchange", followSection);
 
   /* ---------- 4. balloons <-> parts list ---------- */
   var balloons = document.querySelectorAll(".balloon[data-item]");
@@ -135,8 +144,8 @@
     var cx = x0;
     var nodeXs = [x0];
     var vias = [];
-    for (var i = 1; i < pts.length; i++) {
-      var a = pts[i - 1].y, b = pts[i].y;
+    for (var i = 1; i <= pts.length; i++) {
+      var a = pts[i - 1].y, b = i === pts.length ? endY : pts[i].y;
       // Detour: if the section has [data-wire-via] points (timeline balloons),
       // jog 45 degrees over to them, run straight through, then jog back.
       var sec = pts[i - 1].el.closest("section");
@@ -154,6 +163,7 @@
           a = lastY + dx;
         }
       }
+      if (i === pts.length) break;
       var mid = Math.round(a + (b - a) * 0.5);
       var nx = cx === x0 ? x1 : x0;
       d += " L " + cx + " " + (mid - jog / 2) + " L " + nx + " " + (mid + jog / 2) + " L " + nx + " " + b;

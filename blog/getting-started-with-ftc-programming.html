@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=20261220">
+  <link rel="stylesheet" href="../css/site.css?v=20261220nav">
 </head>
 <body class="page-post">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,14 +36,30 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
         <ul>
-          <li><a href="../index.html#scrimmage">Scrimmage</a></li>
-          <li><a href="../index.html#robot">Robot</a></li>
-          <li><a href="../index.html#record">Record</a></li>
-                    <li><a href="../index.html#team">Team</a></li>
-          <li><a href="../index.html#outreach">Outreach</a></li>
-          <li><a href="../index.html#rookies">New Teams</a></li>
-          <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
-          <li><a href="../index.html#sponsor">Sponsors</a></li>
+          <li><a href="../index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>Team</summary>
+            <div class="nav-panel">
+              <a href="../team.html">Who We Are</a>
+              <a href="../outreach.html">Outreach</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="../robot.html">Robot</a>
+              <a href="../record.html">Competition Record</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Community</summary>
+            <div class="nav-panel">
+              <a href="../scrimmage.html">Scrimmage</a>
+              <a href="../rookies.html">New Teams</a>
+            </div>
+          </details></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../sponsor.html">Sponsors</a></li>
         </ul>
       </nav>
     </div>
@@ -61,7 +77,7 @@
       <article class="section post">
         <div class="wrap">
           <header class="post-head">
-            <p class="post-crumbs"><a href="../index.html#blog">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <p class="post-crumbs"><a href="../blog.html">Blog</a> <span aria-hidden="true">/</span> Programming</p>
             <h1 class="post-title" data-wire-node>Getting Started with FTC Programming: A Beginner's Guide to Java</h1>
             <dl class="post-meta">
               <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
@@ -216,7 +232,7 @@
             <p>We would be happy to help.</p>
 
             <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
-            <p class="post-back"><a href="../index.html#blog">← Back to the blog</a></p>
+            <p class="post-back"><a href="../blog.html">← Back to the blog</a></p>
           </div>
         </div>
       </article>
@@ -266,6 +282,6 @@
     </footer>
   </div>
 
-  <script src="../js/site.js?v=20261126b" defer></script>
+  <script src="../js/site.js?v=20261220nav" defer></script>
 </body>
 </html>
