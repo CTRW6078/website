@@ -840,6 +840,7 @@ h3 { font-weight: 650; letter-spacing: -0.015em; }
 .fb-social .mono { font-size: 0.8125rem; font-weight: 500; }
 .soc-ig .mono { color: #C13584; }
 .soc-yt .mono { color: #CC0000; }
+.soc-linkedin .mono { color: #0A66C2; }
 .soc-gh .mono { color: var(--muted); }
 .fb-links a.fb-social:hover { text-decoration: none; }
 .fb-social:hover .soc-text > span:first-child { text-decoration: underline; text-underline-offset: 0.18em; }
