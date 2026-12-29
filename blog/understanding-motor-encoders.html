@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding Motor Encoders and Their Data · Cut the Red Wire</title>
+  <meta name="description" content="Convert encoder counts into rotations, distance and speed, read them safely in Java and recognise the errors an encoder cannot detect.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Understanding Motor Encoders and Their Data">
+  <meta property="og:description" content="Convert encoder counts into rotations, distance and speed, read them safely in Java and recognise the errors an encoder cannot detect.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220season">
+</head>
+<body id="start" class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>About us</summary>
+            <div class="nav-panel">
+              <a href="../team.html">Our team</a>
+              <a href="../contact.html">Contact &amp; join</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="../season.html">Current season</a>
+              <a href="../record.html">Results &amp; awards</a>
+              <a href="../robot.html">Rift · 2025–26</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Outreach</summary>
+            <div class="nav-panel">
+              <a href="../outreach.html">Community impact</a>
+              <a href="../outreach.html#camps">STEM camps</a>
+              <a href="../scrimmage.html">Apex scrimmage</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="../blog.html">Blog &amp; guides</a>
+              <a href="../rookies.html">Starting a team</a>
+              <a href="../rookies.html#cad">CAD cheat sheet</a>
+              <a href="../search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="../sponsor.html">Become a sponsor</a>
+              <a href="../sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../blog.html">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <h1 class="post-title" data-wire-node>Understanding Motor Encoders and Their Data</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-24">2026-12-24</time></dd></div>
+              <div><dt>Topic</dt><dd>Programming · Sensors</dd></div>
+              <div><dt>Read</dt><dd class="mono">4 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">A motor on its own does not know how far it has turned. An encoder measures that rotation and reports it as a number your program can use.</p>
+            <p>This guide explains where those numbers come from and how to convert them into useful units.</p>
+            <h2 data-wire-node>What Is an Encoder?</h2>
+            <p>An encoder is a sensor that measures rotation. Many FTC motors have one built in at the back of the motor, before the gearbox.</p>
+            <p>Most use two signals, called channel A and channel B, which switch on and off as the shaft turns. The two signals are slightly offset. By checking which one changes first, the control system can determine the direction of rotation. This arrangement is called a quadrature encoder.</p>
+            <p>Each change is recorded as a count. FTC programmers often call these counts ticks.</p>
+            <h2 data-wire-node>Counts per Revolution</h2>
+            <p>Your motor's specification page lists how many counts it produces for each turn of the output shaft. You may see this called counts per revolution, CPR, PPR or ticks per revolution. Suppliers do not always use these terms in the same way, so check what the number refers to.</p>
+            <p>Because the encoder is mounted before the gearbox, the gear ratio multiplies the count:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mtext>Output counts</mtext><mo>=</mo><mtext>Motor counts</mtext><mo>×</mo><mtext>Gear Ratio</mtext></math></div>
+            <p>For example, REV lists 28 counts per turn for a bare HD Hex Motor. With a 20:1 gearbox, this becomes:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mn>28</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>560</mn></math></div>
+            <p>Some gearboxes have a ratio that is not a whole number. goBILDA lists its 312 RPM Yellow Jacket motor as 19.2:1 with 537.7 counts per output revolution. Use the published count instead of multiplying the rounded ratio.</p>
+            <h2 data-wire-node>Converting Counts to Distance</h2>
+            <p>One wheel rotation moves a robot forward by the wheel's circumference, assuming no slip.</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mtext>Distance</mtext><mo>=</mo><mfrac><mrow><mtext>Counts</mtext></mrow><mrow><mtext>Counts per revolution</mtext></mrow></mfrac><mo>×</mo><mi>π</mi><mo>×</mo><mtext>Wheel diameter</mtext></math></div>
+            <p>Consider a 96 mm wheel driven directly by a motor with 537.7 counts per revolution. The circumference is about 301.6 mm.</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mfrac><mrow><mn>537.7</mn></mrow><mrow><mn>301.6</mn></mrow></mfrac><mo>≈</mo><mn>1.783</mn></math></div>
+            <p>Each millimetre of travel is therefore about 1.783 counts. A movement of 600 mm requires about 1,070 counts.</p>
+            <pre><code class="language-java">public class EncoderMath {
+
+    static final double COUNTS_PER_REV = 537.7;
+    static final double WHEEL_DIAMETER_MM = 96.0;
+    static final double COUNTS_PER_MM =
+            COUNTS_PER_REV / (Math.PI * WHEEL_DIAMETER_MM);
+
+    public static int millimetresToCounts(double millimetres) {
+        return (int) Math.round(millimetres * COUNTS_PER_MM);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(millimetresToCounts(600));
+    }
+}
+</code></pre>
+            <p>This prints <code>1070</code>. If your robot has extra gears or a belt reduction between the motor and wheel, include that ratio as well.</p>
+            <h2 data-wire-node>Reading an Encoder in Java</h2>
+            <p>The following TeleOp displays encoder data. It does not power the motor.</p>
+            <pre><code class="language-java">@TeleOp(name = &quot;Encoder Viewer&quot;)
+public class EncoderViewer extends LinearOpMode {
+
+    @Override
+    public void runOpMode() {
+        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, &quot;left_drive&quot;);
+        motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        waitForStart();
+
+        while (opModeIsActive()) {
+            telemetry.addData(&quot;Counts&quot;, motor.getCurrentPosition());
+            telemetry.addData(&quot;Counts per second&quot;, motor.getVelocity());
+            telemetry.update();
+        }
+    }
+}
+</code></pre>
+            <p>Turn the wheel by hand through one full rotation and compare the change with the specification. This quick test finds many wiring and configuration problems.</p>
+            <h2 data-wire-node>Understanding Run Modes</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Mode</th><th scope="col">What it does</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>STOP_AND_RESET_ENCODER</td><td>Stops the motor and sets the count to zero</td></tr>
+                <tr><td>RUN_WITHOUT_ENCODER</td><td>Applies power directly</td></tr>
+                <tr><td>RUN_USING_ENCODER</td><td>Uses encoder feedback to control speed</td></tr>
+                <tr><td>RUN_TO_POSITION</td><td>Moves towards a target count and holds it</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>The name <code>RUN_WITHOUT_ENCODER</code> is misleading. You can still read the encoder in this mode. The motor controller simply does not use it to regulate speed.</p>
+            <p>When using <code>RUN_TO_POSITION</code>, set the target position before you change the mode. Otherwise, the SDK reports an error.</p>
+            <h2 data-wire-node>Converting Velocity to RPM</h2>
+            <p>The method <code>getVelocity()</code> returns counts per second. To convert to revolutions per minute:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mtext>RPM</mtext><mo>=</mo><mfrac><mrow><mtext>Counts per second</mtext></mrow><mrow><mtext>Counts per revolution</mtext></mrow></mfrac><mo>×</mo><mn>60</mn></math></div>
+            <p>A reading of 1,400 counts per second from a motor with 560 counts per revolution represents 150 RPM.</p>
+            <h2 data-wire-node>What Encoders Cannot Tell You</h2>
+            <p>An encoder measures the rotation of the motor. It does not measure the movement of the robot.</p>
+            <dl class="post-pitfalls">
+              <div><dt>Wheel slip</dt><dd>If a wheel spins against a wall, the count increases while the robot stays still.</dd></div>
+              <div><dt>Starting position</dt><dd>Zero is wherever the count was last reset. A lift that begins halfway up will report the wrong height unless you reset it at a known position.</dd></div>
+              <div><dt>Backlash</dt><dd>Small gaps between gear teeth mean the output can move slightly before the motor does.</dd></div>
+              <div><dt>Loose parts</dt><dd>If a wheel hub or pulley slips on its shaft, the encoder continues to report normal movement.</dd></div>
+            </dl>
+            <p>For better position tracking, many teams use unpowered odometry wheels or combine encoders with an IMU.</p>
+            <h2 data-wire-node>Troubleshooting Encoder Data</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Symptom</th><th scope="col">Check first</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Count stays at zero</td><td>Encoder cable and port number</td></tr>
+                <tr><td>Count goes down when moving forward</td><td>Motor direction in your code</td></tr>
+                <tr><td>Target is reached at the wrong distance</td><td>Counts per revolution, gear ratio and wheel diameter</td></tr>
+                <tr><td>Motor runs away in RUN_TO_POSITION</td><td>Encoder is unplugged or reversed relative to the motor</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Turn off robot power before you connect or disconnect any cables.</p>
+            <h2 data-wire-node>Practice Exercises</h2>
+            <ol class="post-procedure">
+              <li>Calculate the counts per revolution of a 28-count motor with a 40:1 gearbox.</li>
+              <li>Find how far a 96 mm wheel travels in 1,000 counts using the example above.</li>
+              <li>Convert 2,000 counts per second into RPM for a 560-count motor.</li>
+            </ol>
+            <p>The answers are 1,120 counts, about 561 mm and about 214 RPM.</p>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>Encoder counts become much easier to use once you convert them into millimetres, degrees or RPM. Keep the conversion in one place, check it with a hand measurement and remember what an encoder cannot see.</p>
+            <p>For questions about FTC programming, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p>Related guide · <a href="../blog/understanding-pid-controllers-through-simulation.html">Understanding PID Controllers Through Simulation</a></p>
+            <p class="post-back"><a href="../blog.html">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+              <li><a class="fb-social soc-linkedin" href="https://www.linkedin.com/in/cut-the-red-wire-311598385/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="5.8" cy="5.8" r="1.9" fill="#fff"/><path fill="#fff" d="M4.2 9h3.2v11H4.2zM10 9h3.1v1.5c.6-1.1 1.8-1.8 3.4-1.8 3 0 4 1.9 4 5V20h-3.3v-5.8c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.1 1-2.1 2.7V20H10z"/></svg><span class="soc-text"><span>LinkedIn</span><span class="mono">Cut The Red Wire</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="../search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261220season" defer></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding Torque, Speed and Power · Cut the Red Wire</title>
+  <meta name="description" content="Read a motor curve, find where a motor produces the most power and work through a lift example to compare speed with load.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Understanding Torque, Speed and Power">
+  <meta property="og:description" content="Read a motor curve, find where a motor produces the most power and work through a lift example to compare speed with load.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220season">
+</head>
+<body id="start" class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>About us</summary>
+            <div class="nav-panel">
+              <a href="../team.html">Our team</a>
+              <a href="../contact.html">Contact &amp; join</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="../season.html">Current season</a>
+              <a href="../record.html">Results &amp; awards</a>
+              <a href="../robot.html">Rift · 2025–26</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Outreach</summary>
+            <div class="nav-panel">
+              <a href="../outreach.html">Community impact</a>
+              <a href="../outreach.html#camps">STEM camps</a>
+              <a href="../scrimmage.html">Apex scrimmage</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="../blog.html">Blog &amp; guides</a>
+              <a href="../rookies.html">Starting a team</a>
+              <a href="../rookies.html#cad">CAD cheat sheet</a>
+              <a href="../search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="../sponsor.html">Become a sponsor</a>
+              <a href="../sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../blog.html">Blog</a> <span aria-hidden="true">/</span> Mechanical &amp; Engineering</p>
+            <h1 class="post-title" data-wire-node>Understanding Torque, Speed and Power</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-29">2026-12-29</time></dd></div>
+              <div><dt>Topic</dt><dd>Mechanical &amp; Engineering</dd></div>
+              <div><dt>Read</dt><dd class="mono">5 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">When a lift is too slow or an arm cannot raise its load, the answer is often to change the gearing. To choose well, you need to understand how torque, speed and power are connected.</p>
+            <p>This guide explains the relationship and applies it to an example mechanism.</p>
+            <h2 data-wire-node>The Three Quantities</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Quantity</th><th scope="col">What it describes</th><th scope="col">Common unit</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Torque</td><td>How strongly something turns</td><td>Newton metre (N·m)</td></tr>
+                <tr><td>Speed</td><td>How quickly it turns</td><td>Revolutions per minute (RPM)</td></tr>
+                <tr><td>Power</td><td>How quickly it does work</td><td>Watt (W)</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Imagine tightening a bolt. Torque is how hard you turn the spanner, speed is how quickly you turn it, and power depends on both.</p>
+            <h2 data-wire-node>Understanding Torque</h2>
+            <p>Torque depends on force and distance from the axis. When the force acts at a right angle to the lever arm:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mi>τ</mi><mo>=</mo><mi>F</mi><mo>×</mo><mi>r</mi></math></div>
+            <p>A force of 10 N applied 0.2 m from a pivot produces:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mn>10</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>2</mn><mspace width="0.25em"/><mtext>N·m</mtext></math></div>
+            <p>Doubling the length of an arm doubles the torque needed to hold the same load at its end. The arm's own weight adds more.</p>
+            <h2 data-wire-node>Connecting Torque, Speed and Power</h2>
+            <p>Mechanical power is torque multiplied by angular speed:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mi>P</mi><mo>=</mo><mi>τ</mi><mo>×</mo><mi>ω</mi></math></div>
+            <p>Angular speed, <var>ω</var>, must be in radians per second. To convert from RPM:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mi>ω</mi><mo>=</mo><mtext>RPM</mtext><mo>×</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mi>π</mi></mrow><mrow><mn>60</mn></mrow></mfrac></math></div>
+            <p>For example, 150 RPM is about 15.7 radians per second.</p>
+            <h2 data-wire-node>Reading a Motor Curve</h2>
+            <p>Motor specifications usually include two important values.</p>
+            <ul>
+              <li><b>Free speed</b> is the speed with no load. The motor produces almost no useful torque.</li>
+              <li><b>Stall torque</b> is the torque produced when the load stops the shaft from turning.</li>
+            </ul>
+            <p>Between these points, torque falls in an approximately straight line as speed rises. A motor cannot provide its stall torque and its free speed at the same time.</p>
+            <p>The table below uses a hypothetical geared motor with a free speed of 300 RPM and a stall torque of 2.4 N·m.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Speed</th><th scope="col">Available torque</th><th scope="col">Output power</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>0 RPM</td><td>2.4 N·m</td><td>0 W</td></tr>
+                <tr><td>75 RPM</td><td>1.8 N·m</td><td>14.1 W</td></tr>
+                <tr><td>150 RPM</td><td>1.2 N·m</td><td>18.8 W</td></tr>
+                <tr><td>225 RPM</td><td>0.6 N·m</td><td>14.1 W</td></tr>
+                <tr><td>300 RPM</td><td>0 N·m</td><td>0 W</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Power is zero at both ends. At stall, there is torque but no movement. At free speed, there is movement but no useful torque.</p>
+            <p>The peak occurs at half of the free speed and half of the stall torque:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><msub><mi>P</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>τ</mi><mtext>stall</mtext></msub><mo>×</mo><msub><mi>ω</mi><mtext>free</mtext></msub></mrow><mrow><mn>4</mn></mrow></mfrac></math></div>
+            <p class="post-note">Do not hold a motor at stall. Stalled motors draw high current and heat up quickly, which can damage the motor and drain your battery. Suppliers publish stall figures to describe the motor, and they are not an operating target.</p>
+            <h2 data-wire-node>A Worked Lift Example</h2>
+            <p>Suppose a lift raises a 2 kg load using a string on a spool with a radius of 20 mm. We will use the hypothetical motor above and ignore friction.</p>
+            <p>The force needed to support the load is:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mi>F</mi><mo>=</mo><mi>m</mi><mo>×</mo><mi>g</mi><mo>=</mo><mn>2</mn><mo>×</mo><mn>9.81</mn><mo>=</mo><mn>19.6</mn><mspace width="0.25em"/><mtext>N</mtext></math></div>
+            <p>The torque at the spool is:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mi>τ</mi><mo>=</mo><mn>19.6</mn><mo>×</mo><mn>0.02</mn><mo>=</mo><mn>0.39</mn><mspace width="0.25em"/><mtext>N·m</mtext></math></div>
+            <p>This is about 16% of the motor's stall torque, so the motor slows by about 16% from its free speed:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mn>300</mn><mo>×</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>0.163</mn><mo>)</mo><mo>≈</mo><mn>251</mn><mspace width="0.25em"/><mtext>RPM</mtext></math></div>
+            <p>At that speed, the string moves at about 0.53 m/s. A 600 mm lift would take a little over one second, plus time to speed up and slow down.</p>
+            <h2 data-wire-node>Changing the Spool Size</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Spool radius</th><th scope="col">Torque needed</th><th scope="col">Share of stall torque</th><th scope="col">Lift speed</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>20 mm</td><td>0.39 N·m</td><td>16%</td><td>0.53 m/s</td></tr>
+                <tr><td>40 mm</td><td>0.78 N·m</td><td>33%</td><td>0.85 m/s</td></tr>
+                <tr><td>60 mm</td><td>1.18 N·m</td><td>49%</td><td>0.96 m/s</td></tr>
+                <tr><td>80 mm</td><td>1.57 N·m</td><td>65%</td><td>0.87 m/s</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>A larger spool lifts faster at first. Beyond a certain point, the motor is so heavily loaded that the lift becomes slower again. The fastest result is close to half of stall torque, which matches the point of maximum power.</p>
+            <p>The fastest option is not automatically the best one. At 49% of stall torque, there is little margin for friction, a low battery or a heavier load. The 40 mm spool gives up some speed for a more comfortable margin.</p>
+            <h2 data-wire-node>What Gearing Changes</h2>
+            <p>A gear reduction increases torque and decreases speed by the same ratio, before losses. It does not increase power.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Reduction added</th><th scope="col">Free speed</th><th scope="col">Stall torque</th><th scope="col">Peak power</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>None</td><td>300 RPM</td><td>2.4 N·m</td><td>18.8 W</td></tr>
+                <tr><td>2:1</td><td>150 RPM</td><td>4.8 N·m</td><td>18.8 W</td></tr>
+                <tr><td>3:1</td><td>100 RPM</td><td>7.2 N·m</td><td>18.8 W</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>If a mechanism needs more power than its motor can produce, a different gear ratio will not solve the problem. You need to reduce the load, accept a slower movement or add another motor within the game rules.</p>
+            <h2 data-wire-node>Reducing the Work</h2>
+            <p>There are other ways to improve a mechanism:</p>
+            <ul>
+              <li>Reduce the mass at the end of an arm.</li>
+              <li>Use springs or elastic to balance some of the load.</li>
+              <li>Align shafts and slides to reduce friction.</li>
+              <li>Shorten the distance the mechanism has to travel.</li>
+            </ul>
+            <p>Stored energy in springs and elastic can cause injury. Design and test these systems with a mentor.</p>
+            <h2 data-wire-node>Common Misconceptions</h2>
+            <dl class="post-pitfalls">
+              <div><dt>A higher RPM motor is more powerful.</dt><dd>Within one motor family, different speeds often come from different gearboxes on the same motor, with similar power.</dd></div>
+              <div><dt>Stall torque is the torque you can use.</dt><dd>It is available only when the motor is not moving. Design for a much smaller share of it.</dd></div>
+              <div><dt>Holding a load still needs no effort.</dt><dd>The output power is zero, but the motor still needs current to produce torque.</dd></div>
+              <div><dt>Theoretical results match the real robot.</dt><dd>Friction, battery voltage and temperature all reduce performance. Leave a margin and measure the result.</dd></div>
+            </dl>
+            <h2 data-wire-node>Practice Exercises</h2>
+            <ol class="post-procedure">
+              <li>Find the torque needed to hold a 1 kg mass at the end of a level 0.3 m arm. Ignore the mass of the arm.</li>
+              <li>Convert 200 RPM to radians per second.</li>
+              <li>Calculate the power of a shaft producing 0.5 N·m at 200 RPM.</li>
+            </ol>
+            <p>The answers are about 2.9 N·m, 20.9 radians per second and 10.5 W.</p>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>Start with the load and the speed you need, then work back to the motor and gear ratio. A few minutes of calculation will not predict performance exactly, but it can show that an idea will not work before you build it.</p>
+            <p>For questions about FTC engineering education, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p>Related guide · <a href="../blog/understanding-gear-ratios-in-robotics.html">Understanding Gear Ratios in Robotics</a></p>
+            <p class="post-back"><a href="../blog.html">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+              <li><a class="fb-social soc-linkedin" href="https://www.linkedin.com/in/cut-the-red-wire-311598385/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="5.8" cy="5.8" r="1.9" fill="#fff"/><path fill="#fff" d="M4.2 9h3.2v11H4.2zM10 9h3.1v1.5c.6-1.1 1.8-1.8 3.4-1.8 3 0 4 1.9 4 5V20h-3.3v-5.8c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.1 1-2.1 2.7V20H10z"/></svg><span class="soc-text"><span>LinkedIn</span><span class="mono">Cut The Red Wire</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="../search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261220season" defer></script>
+</body>
+</html>

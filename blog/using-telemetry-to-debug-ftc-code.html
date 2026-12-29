@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use Telemetry to Debug FTC Code · Cut the Red Wire</title>
+  <meta name="description" content="Choose useful telemetry values, format them clearly and follow a step-by-step process to separate software faults from hardware faults.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Use Telemetry to Debug FTC Code">
+  <meta property="og:description" content="Choose useful telemetry values, format them clearly and follow a step-by-step process to separate software faults from hardware faults.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220season">
+</head>
+<body id="start" class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>About us</summary>
+            <div class="nav-panel">
+              <a href="../team.html">Our team</a>
+              <a href="../contact.html">Contact &amp; join</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="../season.html">Current season</a>
+              <a href="../record.html">Results &amp; awards</a>
+              <a href="../robot.html">Rift · 2025–26</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Outreach</summary>
+            <div class="nav-panel">
+              <a href="../outreach.html">Community impact</a>
+              <a href="../outreach.html#camps">STEM camps</a>
+              <a href="../scrimmage.html">Apex scrimmage</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="../blog.html">Blog &amp; guides</a>
+              <a href="../rookies.html">Starting a team</a>
+              <a href="../rookies.html#cad">CAD cheat sheet</a>
+              <a href="../search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="../sponsor.html">Become a sponsor</a>
+              <a href="../sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../blog.html">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <h1 class="post-title" data-wire-node>How to Use Telemetry to Debug FTC Code</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-26">2026-12-26</time></dd></div>
+              <div><dt>Topic</dt><dd>Programming · Debugging</dd></div>
+              <div><dt>Read</dt><dd class="mono">5 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">When a robot does the wrong thing, it is tempting to start changing code immediately. Telemetry gives you a better first step: it shows what the program is actually doing.</p>
+            <p>This guide explains how to choose useful information, display it clearly and use it to find a fault.</p>
+            <h2 data-wire-node>How Telemetry Works</h2>
+            <p>Telemetry sends text from the Robot Controller to the Driver Station while an OpMode is running.</p>
+            <pre><code class="language-java">telemetry.addData(&quot;Lift position&quot;, 420);
+telemetry.addLine(&quot;Waiting for driver&quot;);
+telemetry.update();
+</code></pre>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Method</th><th scope="col">Purpose</th></tr>
+               </thead>
+               <tbody>
+                <tr><td><code>addData()</code></td><td>Adds a label and a value</td></tr>
+                <tr><td><code>addLine()</code></td><td>Adds a line of text</td></tr>
+                <tr><td><code>update()</code></td><td>Sends the information to the Driver Station</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>In a <code>LinearOpMode</code>, nothing appears until you call <code>update()</code>. By default, each update also clears the previous information, so add every value you want to see on each pass through the loop.</p>
+            <p>In an iterative <code>OpMode</code>, the SDK calls <code>update()</code> for you after each <code>loop()</code>.</p>
+            <h2 data-wire-node>Display the Whole Chain</h2>
+            <p>A mechanism's behaviour depends on a chain of steps. Showing only one of them leaves you guessing about the rest.</p>
+            <ol class="post-steps">
+              <li><b>Input</b><span>What did the driver or sensor provide?</span></li>
+              <li><b>Decision</b><span>Which state or branch is the program using?</span></li>
+              <li><b>Output</b><span>What did the program tell the motor to do?</span></li>
+              <li><b>Result</b><span>What did the encoder or sensor measure afterwards?</span></li>
+            </ol>
+            <p>For a lift, this could look like:</p>
+            <pre><code class="language-java">telemetry.addData(&quot;Input: stick&quot;, &quot;%.2f&quot;, -gamepad2.left_stick_y);
+telemetry.addData(&quot;Decision: state&quot;, state);
+telemetry.addData(&quot;Output: power&quot;, &quot;%.2f&quot;, power);
+telemetry.addData(&quot;Result: position&quot;, lift.getCurrentPosition());
+telemetry.update();
+</code></pre>
+            <p>Find the first line that looks wrong. The fault is probably between that line and the one above it.</p>
+            <h2 data-wire-node>A Worked Example</h2>
+            <p>Suppose a driver pushes the stick and the lift does not move. The telemetry could show several different patterns:</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Input</th><th scope="col">Output power</th><th scope="col">Position</th><th scope="col">What it suggests</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>0.00</td><td>0.00</td><td>Not changing</td><td>The gamepad is not connected or the wrong gamepad is being read</td></tr>
+                <tr><td>0.80</td><td>0.00</td><td>Not changing</td><td>A condition in the code is blocking the output</td></tr>
+                <tr><td>0.80</td><td>0.80</td><td>Not changing</td><td>Wiring, configuration or a mechanical jam</td></tr>
+                <tr><td>0.80</td><td>0.80</td><td>Changing</td><td>The motor turns, but it may be slipping on its shaft</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>The same symptom has several possible causes, and many of them have nothing to do with the program's logic. Without telemetry, a programmer could spend an hour editing correct code.</p>
+            <h2 data-wire-node>Format Your Values</h2>
+            <p>Long decimals are difficult to read while a robot is moving. A format string limits the number of digits:</p>
+            <pre><code class="language-java">telemetry.addData(&quot;Heading&quot;, &quot;%.1f degrees&quot;, heading);
+telemetry.addData(&quot;Drive&quot;, &quot;L %.2f  R %.2f&quot;, leftPower, rightPower);
+</code></pre>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Format</th><th scope="col">Displays</th></tr>
+               </thead>
+               <tbody>
+                <tr><td><code>%.2f</code></td><td>A decimal with two places</td></tr>
+                <tr><td><code>%d</code></td><td>A whole number</td></tr>
+                <tr><td><code>%s</code></td><td>Text</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Use <code>%d</code> only with whole numbers. Using it with a <code>double</code> causes an error when the program runs.</p>
+            <p>Include units in your labels. "Distance (mm)" is much clearer than "Distance".</p>
+            <h2 data-wire-node>Keep a Record of Events</h2>
+            <p>Normal telemetry shows the current moment. If something happens quickly, you may miss it. The telemetry log keeps recent messages on the screen:</p>
+            <pre><code class="language-java">if (state != lastState) {
+    telemetry.log().add(&quot;%.1f s: %s&quot;, runtime.seconds(), state);
+    lastState = state;
+}
+</code></pre>
+            <p>This adds a message only when the state changes. After an Autonomous run, you can see which steps ran and when.</p>
+            <h2 data-wire-node>Measure Your Loop Time</h2>
+            <p>A slow loop makes controls feel delayed and can affect PID controllers. You can measure it with a timer:</p>
+            <pre><code class="language-java">ElapsedTime loopTimer = new ElapsedTime();
+
+while (opModeIsActive()) {
+    double loopMs = loopTimer.milliseconds();
+    loopTimer.reset();
+
+    telemetry.addData(&quot;Loop time (ms)&quot;, &quot;%.1f&quot;, loopMs);
+    telemetry.update();
+}
+</code></pre>
+            <p>If the loop time rises after you add a feature, look for sensor readings that are repeated unnecessarily or calls to <code>sleep()</code>.</p>
+            <p>The Driver Station does not display every loop. The SDK limits how often telemetry is sent, so very brief changes might not appear.</p>
+            <h2 data-wire-node>A Debugging Process</h2>
+            <ol class="post-procedure">
+              <li>Describe the problem precisely. "The lift stops at 300 counts" is more useful than "the lift is broken".</li>
+              <li>Reproduce it. Find the smallest set of actions that causes the problem.</li>
+              <li>Predict what each telemetry value should be.</li>
+              <li>Compare your prediction with the display.</li>
+              <li>Change one thing.</li>
+              <li>Test again and write down the result.</li>
+            </ol>
+            <p>If the change did not help, undo it before you try the next idea.</p>
+            <h2 data-wire-node>When the Program Crashes</h2>
+            <p>If an OpMode stops with an error, the Driver Station displays a message. Read all of it before you clear it.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Message</th><th scope="col">Common cause</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Unable to find a hardware device</td><td>The name in the code does not match the robot configuration</td></tr>
+                <tr><td>NullPointerException</td><td>An object was used before it was created</td></tr>
+                <tr><td>ArrayIndexOutOfBoundsException</td><td>An array position that does not exist was used</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>For more detail, open Logcat in Android Studio while connected to the robot. The error report lists the file and line number where the fault occurred. Look for the first line that mentions your own code.</p>
+            <h2 data-wire-node>Common Mistakes to Avoid</h2>
+            <dl class="post-pitfalls">
+              <div><dt>Displaying everything</dt><dd>Thirty values are as hard to use as none. Show what you need for the current problem.</dd></div>
+              <div><dt>Using vague labels</dt><dd>"Test 2" means nothing a week later. Describe the value and its unit.</dd></div>
+              <div><dt>Displaying the command and assuming it happened</dt><dd><code>getPower()</code> tells you what was requested. Use an encoder or sensor to see the result.</dd></div>
+              <div><dt>Relying on telemetry during a match</dt><dd>Drivers should be watching the field. Keep match telemetry short.</dd></div>
+            </dl>
+            <h2 data-wire-node>Practice Exercise</h2>
+            <p>Write an OpMode that displays a joystick value before and after a deadzone is applied. Then ask a teammate to introduce a small mistake, such as a reversed sign, and find it using only the Driver Station.</p>
+            <p>This is a good training activity because it practises the process without a moving robot.</p>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>Useful telemetry answers a question. Before you add a line, decide what you want to learn from it. You will usually find the fault sooner, and you will know why your fix worked.</p>
+            <p>For questions about FTC programming, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p>Related guide · <a href="../blog/understanding-the-ftc-sdk.html">Understanding the FTC SDK: A Beginner’s Guide</a></p>
+            <p class="post-back"><a href="../blog.html">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+              <li><a class="fb-social soc-linkedin" href="https://www.linkedin.com/in/cut-the-red-wire-311598385/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="5.8" cy="5.8" r="1.9" fill="#fff"/><path fill="#fff" d="M4.2 9h3.2v11H4.2zM10 9h3.1v1.5c.6-1.1 1.8-1.8 3.4-1.8 3 0 4 1.9 4 5V20h-3.3v-5.8c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.1 1-2.1 2.7V20H10z"/></svg><span class="soc-text"><span>LinkedIn</span><span class="mono">Cut The Red Wire</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="../search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261220season" defer></script>
+</body>
+</html>

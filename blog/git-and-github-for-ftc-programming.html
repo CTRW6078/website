@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using Git and GitHub for FTC Programming · Cut the Red Wire</title>
+  <meta name="description" content="Fork the FTC SDK, commit and share changes with branches, resolve a merge conflict and save a working version before competition.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Using Git and GitHub for FTC Programming">
+  <meta property="og:description" content="Fork the FTC SDK, commit and share changes with branches, resolve a merge conflict and save a working version before competition.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220season">
+</head>
+<body id="start" class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>About us</summary>
+            <div class="nav-panel">
+              <a href="../team.html">Our team</a>
+              <a href="../contact.html">Contact &amp; join</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="../season.html">Current season</a>
+              <a href="../record.html">Results &amp; awards</a>
+              <a href="../robot.html">Rift · 2025–26</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Outreach</summary>
+            <div class="nav-panel">
+              <a href="../outreach.html">Community impact</a>
+              <a href="../outreach.html#camps">STEM camps</a>
+              <a href="../scrimmage.html">Apex scrimmage</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="../blog.html">Blog &amp; guides</a>
+              <a href="../rookies.html">Starting a team</a>
+              <a href="../rookies.html#cad">CAD cheat sheet</a>
+              <a href="../search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="../sponsor.html">Become a sponsor</a>
+              <a href="../sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../blog.html">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <h1 class="post-title" data-wire-node>Using Git and GitHub for FTC Programming</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-27">2026-12-27</time></dd></div>
+              <div><dt>Topic</dt><dd>Programming · Version control</dd></div>
+              <div><dt>Read</dt><dd class="mono">5 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">At some point, most teams have a folder called something like "final code new 2". Git replaces those copies with a complete history of your project, and GitHub gives your team one place to share it.</p>
+            <p>This guide introduces the parts of Git that an FTC team uses most.</p>
+            <h2 data-wire-node>Git and GitHub Are Different</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Tool</th><th scope="col">What it is</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Git</td><td>Software on your computer that records changes</td></tr>
+                <tr><td>GitHub</td><td>A website that stores Git projects and helps people collaborate</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>You can use Git without an internet connection, which is helpful at competitions. You need a connection only to share your changes.</p>
+            <h2 data-wire-node>Important Terms</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Term</th><th scope="col">Meaning</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Repository</td><td>A project and its complete history</td></tr>
+                <tr><td>Commit</td><td>A saved snapshot with a message</td></tr>
+                <tr><td>Branch</td><td>A separate line of work</td></tr>
+                <tr><td>Push</td><td>Send your commits to GitHub</td></tr>
+                <tr><td>Pull</td><td>Bring changes from GitHub to your computer</td></tr>
+                <tr><td>Merge</td><td>Combine one branch with another</td></tr>
+                <tr><td>Fork</td><td>Your own copy of someone else's GitHub repository</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <h2 data-wire-node>Setting Up Your Team's Repository</h2>
+            <p>FIRST recommends that teams who use GitHub create a fork of the official SDK. A fork keeps its connection to the original, so you can bring in new SDK releases later.</p>
+            <ol class="post-procedure">
+              <li>Create a GitHub account for each programmer. Avoid sharing one login.</li>
+              <li>Open the <a href="https://github.com/FIRST-Tech-Challenge/FtcRobotController">FtcRobotController repository</a> and select Fork.</li>
+              <li>Add your teammates as collaborators in the repository settings.</li>
+              <li>Clone the fork to each computer.</li>
+            </ol>
+            <pre><code class="language-text">git clone https://github.com/YOUR-TEAM/FtcRobotController.git
+</code></pre>
+            <p>Replace <code>YOUR-TEAM</code> with your account or organisation name. You can also clone from the Android Studio welcome screen.</p>
+            <p class="post-note">A fork of a public repository is also public. Never commit passwords, private keys or personal information. Deleting a file later does not remove it from the project's history.</p>
+            <h2 data-wire-node>The Everyday Workflow</h2>
+            <ol class="post-steps">
+              <li><b>Pull</b><span>Get your teammates' latest changes before you begin.</span></li>
+              <li><b>Edit</b><span>Work on one feature or fix.</span></li>
+              <li><b>Test</b><span>Confirm that the project builds and behaves as expected.</span></li>
+              <li><b>Commit</b><span>Save the change with a clear message.</span></li>
+              <li><b>Push</b><span>Share it with your team.</span></li>
+            </ol>
+            <p>From a terminal, the same steps look like this:</p>
+            <pre><code class="language-text">git pull
+git status
+git add TeamCode
+git commit -m &quot;Limit lift power near the top&quot;
+git push
+</code></pre>
+            <p>The command <code>git status</code> lists the files you have changed. Check it before every commit. Adding only the TeamCode folder helps you avoid committing accidental changes to SDK files.</p>
+            <p>Android Studio has buttons for all of these actions, so you do not have to use the terminal.</p>
+            <h2 data-wire-node>Writing Useful Commits</h2>
+            <p>A commit should contain one logical change. If you need the word "and" several times to describe it, consider splitting it.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Unclear</th><th scope="col">Clear</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>fixed stuff</td><td>Reverse back left motor direction</td></tr>
+                <tr><td>auto</td><td>Add timeout to first Autonomous drive step</td></tr>
+                <tr><td>changes from Tuesday</td><td>Move claw positions into Constants</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Clear messages help when something stops working. You can read the history and find the change that is most likely to be responsible.</p>
+            <h2 data-wire-node>Using Branches</h2>
+            <p>A branch lets you try an idea without affecting code that already works.</p>
+            <pre><code class="language-text">git switch -c lift-limits
+</code></pre>
+            <p>This creates a branch called <code>lift-limits</code> and moves you to it. Commit your work there, then push it:</p>
+            <pre><code class="language-text">git push -u origin lift-limits
+</code></pre>
+            <p>On GitHub, open a pull request into your team's default branch and ask a teammate to review it. In a fork of the SDK, the default branch is usually called <code>master</code>.</p>
+            <p>When you open a pull request from a fork, check the destination. GitHub may suggest the official FIRST repository. Choose your own team's repository instead.</p>
+            <p>Keep branches short-lived. A branch that stays separate for a month will be harder to merge than one that lasts for a day or two.</p>
+            <h2 data-wire-node>Resolving a Merge Conflict</h2>
+            <p>A conflict occurs when two people change the same lines. Git asks you to decide which version is correct:</p>
+            <pre><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+static final double LIFT_POWER = 0.6;
+=======
+static final double LIFT_POWER = 0.8;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; lift-limits
+</code></pre>
+            <ol class="post-procedure">
+              <li>Talk to the person who made the other change.</li>
+              <li>Edit the file so that it contains the correct result.</li>
+              <li>Remove the three marker lines.</li>
+              <li>Build and test the project.</li>
+              <li>Commit the resolved file.</li>
+            </ol>
+            <p>A conflict does not mean that anyone made a mistake. It means Git needs a human decision.</p>
+            <h2 data-wire-node>Preparing for Competition</h2>
+            <p>Before an event, mark a version that you have tested on the robot:</p>
+            <pre><code class="language-text">git tag before-first-qualifier
+git push origin before-first-qualifier
+</code></pre>
+            <p>If a late change causes a problem, you can return to that version:</p>
+            <pre><code class="language-text">git switch -c event-fix before-first-qualifier
+</code></pre>
+            <p>Commit or set aside any unfinished work first. During the event, continue committing small changes so that each one can be reversed.</p>
+            <h2 data-wire-node>Undoing Changes Safely</h2>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Situation</th><th scope="col">Command</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Discard uncommitted edits to a file</td><td><code>git restore path/to/File.java</code></td></tr>
+                <tr><td>Reverse a commit you have already shared</td><td><code>git revert COMMIT_ID</code></td></tr>
+                <tr><td>See recent history</td><td><code>git log --oneline</code></td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>The first command permanently discards those edits, so check the file name carefully. Avoid <code>git push --force</code> on a shared branch, because it can remove your teammates' work.</p>
+            <h2 data-wire-node>Common Mistakes to Avoid</h2>
+            <dl class="post-pitfalls">
+              <div><dt>Committing only at the end of a meeting</dt><dd>One large commit is hard to review and hard to undo. Commit after each working step.</dd></div>
+              <div><dt>Forgetting to push</dt><dd>Work that exists on one laptop is lost if that laptop is unavailable.</dd></div>
+              <div><dt>Pushing code that does not build</dt><dd>Everyone who pulls it is blocked. Build before you push.</dd></div>
+              <div><dt>Downloading the SDK again each season without a plan</dt><dd>Decide how your team will bring in new releases, and test the update well before an event.</dd></div>
+            </dl>
+            <h2 data-wire-node>Practice Exercise</h2>
+            <p>Create a small practice repository with one text file. Ask two teammates to change the same line on different branches, then merge both. Resolving a planned conflict is much less stressful than meeting your first one at a competition.</p>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>You can do most team programming with five actions: pull, edit, test, commit and push. Learn those first and add branches once they feel familiar.</p>
+            <p>For questions about FTC programming, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p>Related guide · <a href="../blog/organising-your-ftc-codebase.html">How to Organise Your FTC Codebase</a></p>
+            <p class="post-back"><a href="../blog.html">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+              <li><a class="fb-social soc-linkedin" href="https://www.linkedin.com/in/cut-the-red-wire-311598385/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="5.8" cy="5.8" r="1.9" fill="#fff"/><path fill="#fff" d="M4.2 9h3.2v11H4.2zM10 9h3.1v1.5c.6-1.1 1.8-1.8 3.4-1.8 3 0 4 1.9 4 5V20h-3.3v-5.8c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.1 1-2.1 2.7V20H10z"/></svg><span class="soc-text"><span>LinkedIn</span><span class="mono">Cut The Red Wire</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="../search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261220season" defer></script>
+</body>
+</html>

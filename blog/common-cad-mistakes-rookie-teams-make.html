@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Common CAD Mistakes Rookie Teams Make · Cut the Red Wire</title>
+  <meta name="description" content="Check clearance, tool access, full range of motion and part tolerances in CAD before spending time and material on parts that do not fit.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Common CAD Mistakes Rookie Teams Make">
+  <meta property="og:description" content="Check clearance, tool access, full range of motion and part tolerances in CAD before spending time and material on parts that do not fit.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220season">
+</head>
+<body id="start" class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>About us</summary>
+            <div class="nav-panel">
+              <a href="../team.html">Our team</a>
+              <a href="../contact.html">Contact &amp; join</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="../season.html">Current season</a>
+              <a href="../record.html">Results &amp; awards</a>
+              <a href="../robot.html">Rift · 2025–26</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Outreach</summary>
+            <div class="nav-panel">
+              <a href="../outreach.html">Community impact</a>
+              <a href="../outreach.html#camps">STEM camps</a>
+              <a href="../scrimmage.html">Apex scrimmage</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="../blog.html">Blog &amp; guides</a>
+              <a href="../rookies.html">Starting a team</a>
+              <a href="../rookies.html#cad">CAD cheat sheet</a>
+              <a href="../search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="../sponsor.html">Become a sponsor</a>
+              <a href="../sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../blog.html">Blog</a> <span aria-hidden="true">/</span> CAD</p>
+            <h1 class="post-title" data-wire-node>Common CAD Mistakes Rookie Teams Make</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-28">2026-12-28</time></dd></div>
+              <div><dt>Topic</dt><dd>CAD · Mechanical design</dd></div>
+              <div><dt>Read</dt><dd class="mono">5 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">A design can look finished on screen and still be impossible to assemble. Most of these problems are easier to fix in CAD than after a part has been cut or printed.</p>
+            <p>This guide covers mistakes that often affect new FTC teams, along with a quick way to check for each one.</p>
+            <h2 data-wire-node>1. Designing Parts Without the Rest of the Robot</h2>
+            <p>A bracket might be perfect by itself and still collide with a motor.</p>
+            <p>Begin with a simple layout of the whole robot. Use plain blocks to reserve space for the drivetrain, Control Hub, battery and main mechanisms. Replace each block with a detailed design as decisions are made.</p>
+            <p><b>Quick check:</b> open the full assembly before you export any part.</p>
+            <h2 data-wire-node>2. Forgetting Clearance</h2>
+            <p>Two parts with exactly the same dimensions will not fit together easily. A 10 mm shaft does not slide freely through a 10 mm hole.</p>
+            <p>Real parts vary in size, and the correct gap depends on how they are made.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Feature</th><th scope="col">What to consider</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Bolt holes</td><td>Use a clearance hole slightly larger than the bolt</td></tr>
+                <tr><td>3D-printed holes</td><td>They often print smaller than designed</td></tr>
+                <tr><td>Moving parts</td><td>Allow space for flex, wobble and misalignment</td></tr>
+                <tr><td>Bearings</td><td>Follow the supplier's recommended fit</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p><b>Quick check:</b> make a small test piece with several hole sizes. Record which one works for your printer or cutter, and reuse that value.</p>
+            <h2 data-wire-node>3. Leaving No Room for Tools</h2>
+            <p>It is easy to place a bolt where no hex key can reach it. CAD software will not warn you.</p>
+            <p>Think about the order of assembly. A bolt that is accessible at first could be covered by the next plate.</p>
+            <p><b>Quick check:</b> for every bolt, ask how the tool reaches it and how someone holds the nut. Then ask whether a damaged part could be replaced between matches.</p>
+            <h2 data-wire-node>4. Checking Only One Position</h2>
+            <p>A lift, arm or intake moves. If the model shows it in one position, you have checked only one position.</p>
+            <p>Use mates with the correct type of motion, then drag the mechanism through its full range. Add limits that match its real end points.</p>
+            <p><b>Quick check:</b> inspect the fully lowered, fully raised and halfway positions. Use the interference detection tool in each one.</p>
+            <h2 data-wire-node>5. Ignoring Wires and Batteries</h2>
+            <p>Wires do not appear in most models, but they still need a path. They also need slack where a mechanism moves and protection from sharp edges and gears.</p>
+            <p>Plan for connectors as well. A cable may bend easily while its plug needs several centimetres of straight space.</p>
+            <p><b>Quick check:</b> trace the route from each motor and sensor to its port. Confirm that the battery can be removed without taking anything apart.</p>
+            <h2 data-wire-node>6. Underconstrained Sketches</h2>
+            <p>If a sketch is not fully defined, changing one dimension can move geometry that you did not expect to move.</p>
+            <p>In Onshape, undefined sketch geometry is blue and fully defined geometry is black. Aim for black before you leave a sketch.</p>
+            <p><b>Quick check:</b> drag a point in the sketch. If it moves, a dimension or constraint is missing.</p>
+            <h2 data-wire-node>7. Typing the Same Number Everywhere</h2>
+            <p>Suppose a hole diameter appears in twelve sketches. When it changes, you need to find all twelve.</p>
+            <p>Create a variable for any dimension that you expect to reuse, such as material thickness or bolt clearance. Update it once and the model follows.</p>
+            <p><b>Quick check:</b> change your material thickness variable. If the design breaks, some features are still using fixed numbers.</p>
+            <h2 data-wire-node>8. Designing Without a Manufacturing Method</h2>
+            <p>How a part is made should influence its shape.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Method</th><th scope="col">Design considerations</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>3D printing</td><td>Layer direction affects strength, and overhangs may need support</td></tr>
+                <tr><td>Laser or waterjet cutting</td><td>Parts start flat, and very small holes may not be possible</td></tr>
+                <tr><td>Bent sheet metal</td><td>Holes need distance from bends, and bends need a minimum radius</td></tr>
+                <tr><td>CNC routing or milling</td><td>Round cutters cannot make sharp inside corners</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>Ask your fabricator or mentor for their limits before you finish the design.</p>
+            <p><b>Quick check:</b> name the machine, material and thickness for each custom part.</p>
+            <h2 data-wire-node>9. Overusing Custom Parts</h2>
+            <p>Custom parts take time to design, make and replace. Standard components are already tested, and spare ones are easier to find.</p>
+            <p>Use official CAD models from your supplier so that hole patterns and dimensions are accurate. Save custom parts for problems that standard parts cannot solve.</p>
+            <p><b>Quick check:</b> for each custom part, write one sentence explaining why a standard part would not work.</p>
+            <h2 data-wire-node>10. Leaving Out Weight and Size</h2>
+            <p>Assign a material to each part so that the software can estimate its mass and the robot's centre of gravity. A tall mechanism with a heavy end can make a robot tip.</p>
+            <p>Check your design against the size and expansion rules in the current Competition Manual, and leave a margin. Bolt heads, cables and zip ties all take up space.</p>
+            <p><b>Quick check:</b> model the legal starting volume as a transparent box around the robot.</p>
+            <h2 data-wire-node>Before You Manufacture</h2>
+            <p>Use this process as a short design review:</p>
+            <ol class="post-steps">
+              <li><b>Fit</b><span>Does it clear every neighbouring part?</span></li>
+              <li><b>Motion</b><span>Does it work through its full range?</span></li>
+              <li><b>Access</b><span>Can you assemble, tighten and replace it?</span></li>
+              <li><b>Make</b><span>Does it suit the machine and material?</span></li>
+              <li><b>Measure</b><span>Have you checked key dimensions against real parts?</span></li>
+              <li><b>Review</b><span>Has someone other than the designer looked at it?</span></li>
+            </ol>
+            <p>A paper or cardboard print at full scale is a quick test for flat parts. Lay it on the robot and check that the holes line up.</p>
+            <h2 data-wire-node>Practice Exercise</h2>
+            <p>Open an existing design and find three problems using the list above. Then ask a teammate to do the same with your model. Reviewing designs is a skill of its own, and it improves quickly with practice.</p>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>Every experienced designer has made parts that did not fit. The useful habit is to record the cause and add it to your checklist, so that next season's members begin with what you learned.</p>
+            <p>For questions about CAD and mechanical design, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p>Related guide · <a href="../blog/getting-started-with-onshape.html">Getting Started with CAD for FTC: A Beginner’s Guide to Onshape</a></p>
+            <p class="post-back"><a href="../blog.html">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+              <li><a class="fb-social soc-linkedin" href="https://www.linkedin.com/in/cut-the-red-wire-311598385/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="5.8" cy="5.8" r="1.9" fill="#fff"/><path fill="#fff" d="M4.2 9h3.2v11H4.2zM10 9h3.1v1.5c.6-1.1 1.8-1.8 3.4-1.8 3 0 4 1.9 4 5V20h-3.3v-5.8c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.1 1-2.1 2.7V20H10z"/></svg><span class="soc-text"><span>LinkedIn</span><span class="mono">Cut The Red Wire</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="../search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261220season" defer></script>
+</body>
+</html>

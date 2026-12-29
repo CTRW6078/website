@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding PID Controllers Through Simulation · Cut the Red Wire</title>
+  <meta name="description" content="Run a PID controller in plain Java, see how each term changes the result and fix integral windup before tuning a real robot.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Understanding PID Controllers Through Simulation">
+  <meta property="og:description" content="Run a PID controller in plain Java, see how each term changes the result and fix integral windup before tuning a real robot.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220season">
+</head>
+<body id="start" class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>About us</summary>
+            <div class="nav-panel">
+              <a href="../team.html">Our team</a>
+              <a href="../contact.html">Contact &amp; join</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="../season.html">Current season</a>
+              <a href="../record.html">Results &amp; awards</a>
+              <a href="../robot.html">Rift · 2025–26</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Outreach</summary>
+            <div class="nav-panel">
+              <a href="../outreach.html">Community impact</a>
+              <a href="../outreach.html#camps">STEM camps</a>
+              <a href="../scrimmage.html">Apex scrimmage</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="../blog.html">Blog &amp; guides</a>
+              <a href="../rookies.html">Starting a team</a>
+              <a href="../rookies.html#cad">CAD cheat sheet</a>
+              <a href="../search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="../sponsor.html">Become a sponsor</a>
+              <a href="../sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../blog.html">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <h1 class="post-title" data-wire-node>Understanding PID Controllers Through Simulation</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-23">2026-12-23</time></dd></div>
+              <div><dt>Topic</dt><dd>Programming · Controls</dd></div>
+              <div><dt>Read</dt><dd class="mono">5 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">PID control is a common way to move a mechanism to a target and hold it there. It can also be frustrating to learn on a real robot, where friction, battery voltage and loose parts all affect the result.</p>
+            <p>A simulation removes those distractions. In this guide, you will run a small Java program on a laptop and see what each part of a PID controller does.</p>
+            <h2 data-wire-node>The Problem PID Solves</h2>
+            <p>Suppose a lift needs to reach a height of 100 units. Running the motor at full power and switching it off at the target will usually overshoot, because the lift is still moving.</p>
+            <p>A PID controller adjusts its power continuously, based on the error:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mtext>Error</mtext><mo>=</mo><mtext>Target</mtext><mo>−</mo><mtext>Position</mtext></math></div>
+            <p>A large error means the mechanism is far away. An error of zero means it has arrived.</p>
+            <h2 data-wire-node>The Three Terms</h2>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mtext>Output</mtext><mo>=</mo><msub><mi>K</mi><mi>P</mi></msub><mo>×</mo><mi>e</mi><mo>+</mo><msub><mi>K</mi><mi>I</mi></msub><mo>×</mo><mo>∫</mo><mi>e</mi><mspace width="0.17em"/><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>K</mi><mi>D</mi></msub><mo>×</mo><mfrac><mrow><mspace width="0.17em"/><mi>d</mi><mi>e</mi></mrow><mrow><mspace width="0.17em"/><mi>d</mi><mi>t</mi></mrow></mfrac></math></div>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Term</th><th scope="col">Responds to</th><th scope="col">Effect</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Proportional (P)</td><td>The current error</td><td>Pushes harder when further away</td></tr>
+                <tr><td>Integral (I)</td><td>Error added up over time</td><td>Removes a small error that remains</td></tr>
+                <tr><td>Derivative (D)</td><td>How quickly the error changes</td><td>Slows the approach to the target</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>The values <var>K<sub>P</sub></var>, <var>K<sub>I</sub></var> and <var>K<sub>D</sub></var> are called gains. Tuning means choosing suitable values for them.</p>
+            <h2 data-wire-node>The Simulation</h2>
+            <p>This program models a mechanism with drag and a constant load, similar to gravity pulling on a lift. The units are arbitrary.</p>
+            <pre><code class="language-java">public class PidSimulation {
+
+    public static void main(String[] args) {
+        double kP = 0.03;
+        double kI = 0.0;
+        double kD = 0.0;
+
+        double target = 100.0;
+        double dt = 0.02; // seconds per loop
+
+        double position = 0.0;
+        double velocity = 0.0;
+        double errorSum = 0.0;
+        double lastError = target - position;
+
+        for (int i = 1; i &lt;= 250; i++) {
+            double error = target - position;
+            errorSum += error * dt;
+            double errorRate = (error - lastError) / dt;
+            lastError = error;
+
+            double power = kP * error + kI * errorSum + kD * errorRate;
+            power = Math.max(-1.0, Math.min(1.0, power));
+
+            // Simulated mechanism: motor push, drag and a constant load.
+            double acceleration = 400.0 * power - 4.0 * velocity - 40.0;
+            velocity += acceleration * dt;
+            position += velocity * dt;
+
+            if (i % 25 == 0) {
+                System.out.printf(&quot;%.1f s  position %.1f%n&quot;, i * dt, position);
+            }
+        }
+    }
+}
+</code></pre>
+            <p>You can run it in any Java environment. No robot or FTC SDK is needed.</p>
+            <h2 data-wire-node>Experiment 1: Proportional Only</h2>
+            <p>Leave <code>kI</code> and <code>kD</code> at zero and change <code>kP</code>. We ran the simulation for five seconds with three values:</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Proportional gain</th><th scope="col">Highest position</th><th scope="col">Position after 5 s</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>0.01</td><td>90.0</td><td>89.9</td></tr>
+                <tr><td>0.03</td><td>101.7</td><td>96.7</td></tr>
+                <tr><td>0.10</td><td>106.3</td><td>99.0</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>None of them settle at 100. This is called steady-state error.</p>
+            <p>The load needs a constant power of 0.1 to hold it in place. A proportional controller only produces power when there is an error, so the mechanism settles where the two balance:</p>
+            <div class="table-scroll"><math display="block" style="padding-block:6px"><mtext>Remaining error</mtext><mo>=</mo><mfrac><mrow><mn>0.1</mn></mrow><mrow><msub><mi>K</mi><mi>P</mi></msub></mrow></mfrac></math></div>
+            <p>A higher gain reduces the remaining error but increases the overshoot.</p>
+            <h2 data-wire-node>Experiment 2: Adding Derivative</h2>
+            <p>Set <code>kP</code> to 0.03 and <code>kD</code> to 0.005. The highest position falls from 101.7 to 96.8, so the overshoot is gone.</p>
+            <p>The final position is still 96.7. Derivative acts on change, and a mechanism that has stopped is not changing. It cannot remove the remaining error.</p>
+            <h2 data-wire-node>Experiment 3: Adding Integral</h2>
+            <p>Now set <code>kI</code> to 0.02. You might expect the mechanism to settle neatly at 100. Instead, it rises to 139.5 before slowly returning.</p>
+            <p>This is integral windup. While the mechanism was far from the target, the controller kept adding error to its total. By the time it arrived, that total was large enough to push it well past.</p>
+            <h2 data-wire-node>Fixing Integral Windup</h2>
+            <p>One solution is to add up error only when the mechanism is already close. Replace the <code>errorSum</code> line with:</p>
+            <pre><code class="language-java">if (Math.abs(error) &lt; 10.0) {
+    errorSum += error * dt;
+}
+</code></pre>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Controller</th><th scope="col">Highest position</th><th scope="col">Position after 5 s</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>P only</td><td>101.7</td><td>96.7</td></tr>
+                <tr><td>P and D</td><td>96.8</td><td>96.7</td></tr>
+                <tr><td>P, I and D</td><td>139.5</td><td>102.2</td></tr>
+                <tr><td>P, I and D with a limited range</td><td>100.0</td><td>100.0</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>With the same gains, the overshoot disappears and the mechanism settles at its target.</p>
+            <h2 data-wire-node>Another Option: Feedforward</h2>
+            <p>We already know the load needs a power of 0.1. Instead of waiting for the integral term to discover this, we can add it directly:</p>
+            <pre><code class="language-java">double power = kP * error + kD * errorRate + 0.1;
+</code></pre>
+            <p>With <code>kP</code> at 0.03 and <code>kD</code> at 0.005, the simulation peaks at 100.1 and settles at 100.0 without an integral term. A known constant like this is called feedforward. It is often useful for lifts, where gravity is predictable.</p>
+            <h2 data-wire-node>A Tuning Process</h2>
+            <ol class="post-steps">
+              <li><b>Start</b><span>Set all three gains to zero.</span></li>
+              <li><b>P</b><span>Increase it until the response is quick with only slight overshoot.</span></li>
+              <li><b>D</b><span>Add a small amount to reduce the overshoot.</span></li>
+              <li><b>Load</b><span>Add feedforward if a constant force is acting on the mechanism.</span></li>
+              <li><b>I</b><span>Add it last, and only if a small error remains.</span></li>
+            </ol>
+            <h2 data-wire-node>Simulation and Real Robots</h2>
+            <p>A simulation teaches behaviour, not final values. The gains above will not suit your robot, because its units, weight and motors are different.</p>
+            <p>Real systems also have sensor noise, changing battery voltage and loop times that vary. On a robot, measure <code>dt</code> with a timer instead of assuming a fixed value.</p>
+            <p class="post-note">Test a real controller at low power first, with limits on output and travel. Keep people clear of the mechanism, have someone ready to press Stop and work with a mentor.</p>
+            <h2 data-wire-node>Practice Exercises</h2>
+            <ol class="post-procedure">
+              <li>Change the load from 40 to 80. How does the final position change?</li>
+              <li>Set <code>kP</code> to 0.03 and increase <code>kD</code>. When does the response become too slow?</li>
+              <li>Change the target to 50 halfway through the run.</li>
+              <li>Update the feedforward value to match the new load.</li>
+            </ol>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>Each part of PID has one main job. Proportional moves you towards the target, derivative controls the approach and integral removes what is left. Changing one gain at a time in a simulation is a quick way to see this for yourself.</p>
+            <p>For questions about FTC programming, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p>Related guide · <a href="../blog/understanding-teleop-and-autonomous-opmodes.html">Understanding TeleOp and Autonomous OpModes</a></p>
+            <p class="post-back"><a href="../blog.html">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+              <li><a class="fb-social soc-linkedin" href="https://www.linkedin.com/in/cut-the-red-wire-311598385/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="5.8" cy="5.8" r="1.9" fill="#fff"/><path fill="#fff" d="M4.2 9h3.2v11H4.2zM10 9h3.1v1.5c.6-1.1 1.8-1.8 3.4-1.8 3 0 4 1.9 4 5V20h-3.3v-5.8c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.1 1-2.1 2.7V20H10z"/></svg><span class="soc-text"><span>LinkedIn</span><span class="mono">Cut The Red Wire</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="../search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261220season" defer></script>
+</body>
+</html>

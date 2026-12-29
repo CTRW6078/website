@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Set Up Android Studio for FTC · Cut the Red Wire</title>
+  <meta name="description" content="Install Android Studio, open the FTC SDK, write a first OpMode and deploy it to a Control Hub, with fixes for common setup errors.">
+  <meta name="theme-color" content="#F3F3F0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Set Up Android Studio for FTC">
+  <meta property="og:description" content="Install Android Studio, open the FTC SDK, write a first OpMode and deploy it to a Control Hub, with fixes for common setup errors.">
+  <meta property="og:image" content="../img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261220season">
+</head>
+<body id="start" class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="../img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>About us</summary>
+            <div class="nav-panel">
+              <a href="../team.html">Our team</a>
+              <a href="../contact.html">Contact &amp; join</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="../season.html">Current season</a>
+              <a href="../record.html">Results &amp; awards</a>
+              <a href="../robot.html">Rift · 2025–26</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Outreach</summary>
+            <div class="nav-panel">
+              <a href="../outreach.html">Community impact</a>
+              <a href="../outreach.html#camps">STEM camps</a>
+              <a href="../scrimmage.html">Apex scrimmage</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="../blog.html">Blog &amp; guides</a>
+              <a href="../rookies.html">Starting a team</a>
+              <a href="../rookies.html#cad">CAD cheat sheet</a>
+              <a href="../search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="../sponsor.html">Become a sponsor</a>
+              <a href="../sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <article class="section post">
+        <div class="wrap">
+          <header class="post-head">
+            <p class="post-crumbs"><a href="../blog.html">Blog</a> <span aria-hidden="true">/</span> Programming</p>
+            <h1 class="post-title" data-wire-node>How to Set Up Android Studio for FTC</h1>
+            <dl class="post-meta">
+              <div><dt>By</dt><dd>FTC Team 6078 — Cut The Red Wire</dd></div>
+              <div><dt>Published</dt><dd class="mono"><time datetime="2026-12-20">2026-12-20</time></dd></div>
+              <div><dt>Topic</dt><dd>Programming · Setup</dd></div>
+              <div><dt>Read</dt><dd class="mono">5 min</dd></div>
+            </dl>
+          </header>
+
+          <div class="post-body">
+            <p class="post-lede">Android Studio is the development environment many FTC teams use to write Java. Setting it up takes some patience the first time, mostly because of large downloads, but you only need to do it once per computer.</p>
+            <p>This guide covers installing the software, opening the FTC SDK, writing a small test program and sending it to a Control Hub.</p>
+            <h2 data-wire-node>Is Android Studio Right for Your Team?</h2>
+            <p>FTC supports three main ways to program a robot. All of them run on the same control system.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Tool</th><th scope="col">Best suited to</th><th scope="col">Needs an install?</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Blocks</td><td>Students who are new to programming</td><td>No, runs in a browser</td></tr>
+                <tr><td>OnBot Java</td><td>Learning Java without a large setup</td><td>No, runs in a browser</td></tr>
+                <tr><td>Android Studio</td><td>Larger Java projects, code completion and Git</td><td>Yes</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>If your team is still learning Java, starting with OnBot Java is a reasonable choice. Moving to Android Studio makes sense once several people are writing code or your project has grown past a few files.</p>
+            <h2 data-wire-node>What You Need</h2>
+            <ul>
+              <li>A Windows, macOS or Linux computer. Phones and tablets are not supported.</li>
+              <li>Several gigabytes of free storage for Android Studio, the Android SDK and the project.</li>
+              <li>A reliable internet connection for the first build.</li>
+              <li>A Control Hub, when you are ready to deploy code.</li>
+            </ul>
+            <p class="post-note">For the 2026–27 BIOBUZZ season, FTC SDK 12.0 requires <b>Android Studio Narwhal 3 Feature Drop or later</b>. Older versions will fail to sync the project. Requirements change, so check the README in the <a href="https://github.com/FIRST-Tech-Challenge/FtcRobotController">official SDK repository</a> before you install.</p>
+            <h2 data-wire-node>Step 1: Install Android Studio</h2>
+            <ol class="post-procedure">
+              <li>Download Android Studio from <a href="https://developer.android.com/studio">developer.android.com/studio</a>.</li>
+              <li>Run the installer and accept the standard setup options.</li>
+              <li>Open Android Studio and let the setup wizard download the Android SDK components.</li>
+              <li>Wait for the downloads to finish before opening a project.</li>
+            </ol>
+            <p>You do not need to install Java separately. Android Studio includes its own Java Development Kit.</p>
+            <h2 data-wire-node>Step 2: Get the FTC SDK</h2>
+            <p>There are two common ways to get the project.</p>
+            <div class="table-scroll">
+              <table class="table post-table">
+               <thead>
+                <tr><th scope="col">Method</th><th scope="col">When to use it</th></tr>
+               </thead>
+               <tbody>
+                <tr><td>Download the ZIP</td><td>You want the quickest route and are not using Git yet</td></tr>
+                <tr><td>Fork and clone</td><td>Your team will share code through GitHub</td></tr>
+               </tbody>
+              </table>
+            </div>
+            <p>To use the ZIP, open the Releases page of the SDK repository, download the source code for the latest release and extract it. Open the extracted folder, not the ZIP file itself.</p>
+            <p>If you plan to use GitHub, start with a fork. A project downloaded as a ZIP has no Git history, which makes later SDK updates harder to bring in.</p>
+            <p>Keep the project in a short folder path, such as a folder directly inside your user folder. Avoid folders managed by cloud syncing software, which can interfere with build files.</p>
+            <h2 data-wire-node>Step 3: Open and Sync the Project</h2>
+            <ol class="post-procedure">
+              <li>On the Android Studio welcome screen, select Open.</li>
+              <li>Choose the FtcRobotController folder.</li>
+              <li>Trust the project if you are asked.</li>
+              <li>Wait for the Gradle sync to finish. Progress appears at the bottom of the window.</li>
+            </ol>
+            <p>Gradle is the tool that downloads libraries and builds the app. The first sync can take several minutes.</p>
+            <p class="post-note">If Android Studio offers to upgrade the Android Gradle Plugin (AGP), decline. The SDK is released with a version that is known to work, and changing it can break your build.</p>
+            <h2 data-wire-node>Step 4: Write a Test OpMode</h2>
+            <p>In the Project panel, open TeamCode, then the java folder, then the <code>org.firstinspires.ftc.teamcode</code> package. Right-click the package, create a new Java class called <code>HelloRobot</code> and enter the following:</p>
+            <pre><code class="language-java">package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+@TeleOp(name = &quot;Hello Robot&quot;)
+public class HelloRobot extends LinearOpMode {
+
+    @Override
+    public void runOpMode() {
+        telemetry.addData(&quot;Status&quot;, &quot;Ready&quot;);
+        telemetry.update();
+
+        waitForStart();
+
+        while (opModeIsActive()) {
+            telemetry.addData(&quot;Status&quot;, &quot;Running&quot;);
+            telemetry.addData(&quot;Left stick Y&quot;, gamepad1.left_stick_y);
+            telemetry.update();
+        }
+    }
+}
+</code></pre>
+            <p>This program only displays text. It does not use any motors or servos, so it is a safe way to check that your setup works.</p>
+            <h2 data-wire-node>Step 5: Deploy to the Control Hub</h2>
+            <p>You can connect with a USB cable or over Wi-Fi. A USB-C cable that supports data is the simplest option for a first deploy.</p>
+            <ol class="post-procedure">
+              <li>Power on the Control Hub and wait for its status light to turn green.</li>
+              <li>Connect the Control Hub to your computer.</li>
+              <li>Check that it appears in the device menu at the top of Android Studio.</li>
+              <li>Select the TeamCode run configuration and press Run.</li>
+              <li>On the Driver Station, choose Hello Robot from the TeleOp list.</li>
+              <li>Press Init, then Start, and move the left stick to watch the value change.</li>
+            </ol>
+            <p>To deploy over Wi-Fi, join the Control Hub's network first. If the hub does not appear in the device menu, the REV Hardware Client can set up the connection, or you can connect from the Terminal panel in Android Studio. This assumes the <code>adb</code> tool is on your system path:</p>
+            <pre><code class="language-text">adb connect 192.168.43.1:5555
+</code></pre>
+            <p>Your computer usually has no internet access while it is connected to the Control Hub. Finish the Gradle sync before you switch networks.</p>
+            <h2 data-wire-node>Common Setup Problems</h2>
+            <dl class="post-pitfalls">
+              <div><dt>Gradle sync fails straight away</dt><dd>Check your Android Studio version first. Then confirm that you have internet access and are not still connected to the Control Hub's Wi-Fi.</dd></div>
+              <div><dt>The Control Hub does not appear</dt><dd>Try another USB cable. Some cables only provide power. Restarting the hub and reconnecting also helps.</dd></div>
+              <div><dt>The OpMode is missing from the Driver Station</dt><dd>Check that the class has a <code>@TeleOp</code> or <code>@Autonomous</code> annotation and that there is no <code>@Disabled</code> line above it.</dd></div>
+              <div><dt>The app will not install because of a signature mismatch</dt><dd>The hub has a version built on another computer. Uninstall the Robot Controller app from the hub, then deploy again. Back up your robot configuration file first.</dd></div>
+              <div><dt>Android Studio cannot resolve SDK classes</dt><dd>Make sure you opened the main FtcRobotController folder instead of the TeamCode folder inside it.</dd></div>
+            </dl>
+            <h2 data-wire-node>Setup Checklist</h2>
+            <ul>
+              <li>Android Studio opens without errors.</li>
+              <li>The project syncs successfully.</li>
+              <li>HelloRobot appears on the Driver Station.</li>
+              <li>Telemetry changes when you move the joystick.</li>
+              <li>Another team member can repeat the process on their own computer.</li>
+            </ul>
+            <p>The last item matters more than it seems. If only one laptop can deploy code, a flat battery can stop your whole programming team.</p>
+            <h2 data-wire-node>Final Thoughts</h2>
+            <p>Set up every programming laptop well before your first competition, and write down the versions you installed. Avoid updating Android Studio or the SDK the night before an event.</p>
+            <p>Once your test OpMode runs, you are ready to learn how the SDK is organised and begin writing your own programs.</p>
+            <p>For questions about FTC programming, contact us at <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>.</p>
+
+            <p class="post-sign"><b>Cut The Red Wire | FTC Team 6078</b><span>Built to Last.</span></p>
+            <p>Related guide · <a href="../blog/understanding-the-ftc-sdk.html">Understanding the FTC SDK: A Beginner’s Guide</a></p>
+            <p class="post-back"><a href="../blog.html">← Back to the blog</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="../img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+              <li><a class="fb-social soc-linkedin" href="https://www.linkedin.com/in/cut-the-red-wire-311598385/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="5.8" cy="5.8" r="1.9" fill="#fff"/><path fill="#fff" d="M4.2 9h3.2v11H4.2zM10 9h3.1v1.5c.6-1.1 1.8-1.8 3.4-1.8 3 0 4 1.9 4 5V20h-3.3v-5.8c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.1 1-2.1 2.7V20H10z"/></svg><span class="soc-text"><span>LinkedIn</span><span class="mono">Cut The Red Wire</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="../search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js?v=20261220season" defer></script>
+</body>
+</html>
