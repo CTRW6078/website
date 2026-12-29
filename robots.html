@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our robots · Cut the Red Wire · FTC 6078</title>
+  <meta name="description" content="Explore Rift, Keystone, Cornerstone and Summit, four Cut the Red Wire competition robots, in interactive 3D.">
+  <meta name="theme-color" content="#F3F3F0">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Our robots · Cut the Red Wire · FTC 6078">
+  <meta property="og:description" content="Explore Rift, Keystone, Cornerstone and Summit, four Cut the Red Wire competition robots, in interactive 3D.">
+  <meta property="og:image" content="img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>document.documentElement.className += " js";</script>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=20261229robots">
+</head>
+
+<body id="start">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Cut the Red Wire, FTC Team 6078, home">
+        <img class="brand-mark" src="img/logo.png" width="326" height="400" alt="">
+        <span class="brand-name">Cut the <b>Red Wire</b></span>
+        <span class="brand-num">6078</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><details name="primary">
+            <summary>About us</summary>
+            <div class="nav-panel">
+              <a href="team.html">Our team</a>
+              <a href="contact.html">Contact &amp; join</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Competition</summary>
+            <div class="nav-panel">
+              <a href="season.html">Current season</a>
+              <a href="record.html">Results &amp; awards</a>
+              <a href="robots.html">All robots</a>
+              <a href="robot.html">Rift · 2025–26</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Outreach</summary>
+            <div class="nav-panel">
+              <a href="outreach.html">Community impact</a>
+              <a href="outreach.html#camps">STEM camps</a>
+              <a href="scrimmage.html">Apex scrimmage</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Resources</summary>
+            <div class="nav-panel">
+              <a href="blog.html">Blog &amp; guides</a>
+              <a href="rookies.html">Starting a team</a>
+              <a href="rookies.html#cad">CAD cheat sheet</a>
+              <a href="code.html">Our code</a>
+              <a href="search.html">Search the site</a>
+            </div>
+          </details></li>
+          <li><details name="primary">
+            <summary>Sponsors</summary>
+            <div class="nav-panel">
+              <a href="sponsor.html">Become a sponsor</a>
+              <a href="sponsor.html#sponsors">Our sponsors</a>
+            </div>
+          </details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wire-host" data-wire-host>
+    <svg class="wire" aria-hidden="true" focusable="false" data-wire>
+      <path class="wire-ghost" data-wire-ghost />
+      <path class="wire-trace" data-wire-trace />
+      <g class="wire-nodes" data-wire-nodes></g>
+      <g class="wire-cut" data-wire-cut></g>
+    </svg>
+
+    <main id="main">
+      <section class="section fleet-intro" aria-labelledby="fleet-title">
+        <div class="wrap">
+          <div class="sec-head">
+            <h1 class="page-title" id="fleet-title" data-wire-node>Our robots</h1>
+            <div class="sec-intro">
+              <p>Four robots from three seasons, shown from our own competition CAD. Open one in 3D, drag to turn it and select a subsystem to see where it sits.</p>
+              <p class="sec-links"><a href="#rift">Rift</a> <a href="#keystone">Keystone</a> <a href="#cornerstone">Cornerstone</a> <a href="#summit">Summit</a> <a href="record.html">Full competition record</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section fleet-season" id="decode" aria-labelledby="decode-title">
+        <div class="wrap">
+          <div class="fleet-head">
+            <h2 id="decode-title" data-wire-node>DECODE</h2>
+            <span class="mono">2025–26</span>
+          </div>
+
+          <article class="fleet-robot" id="rift" data-robot aria-labelledby="rift-title">
+            <figure class="fleet-figure" data-robot-model="models/rift.glb?v=1" data-view="-1,0.5,-1" data-label="3D model of Rift">
+              <div class="fleet-stage" data-stage>
+                <img src="img/photos/robots/rift.jpg" width="1600" height="1200" alt="CAD render of Rift, our 2025–26 DECODE robot">
+                <button class="btn btn-primary fleet-open" type="button" data-open hidden>Explore Rift in 3D</button>
+              </div>
+              <figcaption>
+                <span class="mono" role="status" data-status></span>
+                <div class="fleet-tools" data-tools hidden>
+                  <button type="button" data-action="in" aria-label="Zoom in">+</button>
+                  <button type="button" data-action="out" aria-label="Zoom out">−</button>
+                  <button type="button" data-action="reset">Reset</button>
+                  <button type="button" data-action="close">Close</button>
+                </div>
+              </figcaption>
+            </figure>
+            <div class="fleet-info">
+              <h3 id="rift-title">Rift</h3>
+              <p>Rift collects artifacts, sorts them by color in a rotating spindexer and launches them from a turret that aims itself. For the endgame, a clutch power take-off sends drivetrain power to the climb.</p>
+              <ul class="fleet-parts" aria-label="Rift subsystems">
+                <li><button type="button" data-part="launcher" disabled><strong>Turret and launcher</strong><span>Turns 90° each way. Flywheel speed and hood angle are set from the distance to the goal</span></button></li>
+                <li><button type="button" data-part="spindexer" disabled><strong>Spindexer</strong><span>Holds artifacts and uses a color sensor to sort green from purple</span></button></li>
+                <li><button type="button" data-part="intake" disabled><strong>Intake</strong><span>Multi-roller intake with a folding ramp</span></button></li>
+                <li><button type="button" data-part="climb" disabled><strong>PTO climb</strong><span>Clutches shift drivetrain power to the climb slides</span></button></li>
+                <li><button type="button" data-part="odometry" disabled><strong>Odometry</strong><span>goBILDA Pinpoint computer tracks the robot’s position</span></button></li>
+                <li><button type="button" data-part="drive" disabled><strong>Drivetrain</strong><span>Mecanum drive with pocketed side plates cut by Fabworks</span></button></li>
+              </ul>
+              <dl class="fleet-specs"><div><dt>Motors</dt><dd class="mono">8</dd></div><div><dt>Vision</dt><dd class="mono">Limelight</dd></div><div><dt>Autonomous</dt><dd class="mono">Pedro Pathing</dd></div><div><dt>CAD</dt><dd class="mono">1,130 parts</dd></div></dl>
+              <p class="fleet-more"><a href="robot.html">See Rift’s parts diagram</a></p>
+            </div>
+          </article>
+
+          <div class="fleet-results">
+            <h3>2025–26 season results</h3>
+            <ul>
+              <li><span class="mono">2026-02-22</span><span>North Carolina Championship</span><span>Innovate Award, 2nd Place</span></li>
+              <li><span class="mono">2026-02-07</span><span>Ascend Leadership Academy Qualifier</span><span><strong>Inspire Award</strong> · Winning Alliance Captain</span></li>
+              <li><span class="mono">2026-01-17</span><span>Thales Academy Qualifier</span><span>Inspire Award, 2nd Place</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section fleet-season" id="into-the-deep" aria-labelledby="into-the-deep-title">
+        <div class="wrap">
+          <div class="fleet-head">
+            <h2 id="into-the-deep-title" data-wire-node>INTO THE DEEP</h2>
+            <span class="mono">2024–25</span>
+          </div>
+
+          <article class="fleet-robot" id="keystone" data-robot aria-labelledby="keystone-title">
+            <figure class="fleet-figure" data-robot-model="models/keystone.glb?v=1" data-view="1,0.42,-1" data-label="3D model of Keystone">
+              <div class="fleet-stage" data-stage>
+                <img src="img/photos/robots/keystone.jpg" width="1600" height="1200" alt="CAD render of Keystone, our 2024–25 INTO THE DEEP robot" loading="lazy">
+                <button class="btn btn-primary fleet-open" type="button" data-open hidden>Explore Keystone in 3D</button>
+              </div>
+              <figcaption>
+                <span class="mono" role="status" data-status></span>
+                <div class="fleet-tools" data-tools hidden>
+                  <button type="button" data-action="in" aria-label="Zoom in">+</button>
+                  <button type="button" data-action="out" aria-label="Zoom out">−</button>
+                  <button type="button" data-action="reset">Reset</button>
+                  <button type="button" data-action="close">Close</button>
+                </div>
+              </figcaption>
+            </figure>
+            <div class="fleet-info">
+              <h3 id="keystone-title">Keystone<span class="mono fleet-tag">Redesign</span></h3>
+              <p>Our second robot of the season splits the job in two. A powered intake reaches out to collect samples, then hands them to a separate claw that scores samples and specimens. We programmed it with a five-specimen autonomous routine.</p>
+              <ul class="fleet-parts" aria-label="Keystone subsystems">
+                <li><button type="button" data-part="intake" disabled><strong>Intake</strong><span>Powered rollers with a servo hood and color sensing</span></button></li>
+                <li><button type="button" data-part="extension" disabled><strong>Horizontal extension</strong><span>Slides reach up to 575 mm to collect samples</span></button></li>
+                <li><button type="button" data-part="depositor" disabled><strong>Depositor</strong><span>Two-servo arm, linkage and claw for baskets and specimens</span></button></li>
+                <li><button type="button" data-part="lift" disabled><strong>Vertical lift</strong><span>Two motors raise the depositor to score</span></button></li>
+                <li><button type="button" data-part="climb" disabled><strong>Climb hooks</strong><span>Hooks for the ascent. A clutch lets the drive motors help lift</span></button></li>
+                <li><button type="button" data-part="odometry" disabled><strong>Odometry</strong><span>goBILDA Pinpoint computer tracks the robot’s position</span></button></li>
+                <li><button type="button" data-part="drive" disabled><strong>Drivetrain</strong><span>Four 435 RPM motors on mecanum wheels</span></button></li>
+              </ul>
+              <dl class="fleet-specs"><div><dt>Motors</dt><dd class="mono">8</dd></div><div><dt>Servos</dt><dd class="mono">7</dd></div><div><dt>Vision</dt><dd class="mono">Limelight 3A</dd></div><div><dt>Autonomous</dt><dd class="mono">Pedro Pathing</dd></div><div><dt>CAD</dt><dd class="mono">1,359 parts</dd></div></dl>
+            </div>
+          </article>
+
+          <article class="fleet-robot" id="cornerstone" data-robot aria-labelledby="cornerstone-title">
+            <figure class="fleet-figure" data-robot-model="models/cornerstone.glb?v=1" data-view="1,0.42,-1" data-label="3D model of Cornerstone">
+              <div class="fleet-stage" data-stage>
+                <img src="img/photos/robots/cornerstone.jpg" width="1600" height="1200" alt="CAD render of Cornerstone, our 2024–25 INTO THE DEEP robot" loading="lazy">
+                <button class="btn btn-primary fleet-open" type="button" data-open hidden>Explore Cornerstone in 3D</button>
+              </div>
+              <figcaption>
+                <span class="mono" role="status" data-status></span>
+                <div class="fleet-tools" data-tools hidden>
+                  <button type="button" data-action="in" aria-label="Zoom in">+</button>
+                  <button type="button" data-action="out" aria-label="Zoom out">−</button>
+                  <button type="button" data-action="reset">Reset</button>
+                  <button type="button" data-action="close">Close</button>
+                </div>
+              </figcaption>
+            </figure>
+            <div class="fleet-info">
+              <h3 id="cornerstone-title">Cornerstone<span class="mono fleet-tag">Initial design</span></h3>
+              <p>Our first robot of the season uses one arm for everything. The arm pivots, extends and rotates on a turret, so the same claw can pick up samples and score them.</p>
+              <ul class="fleet-parts" aria-label="Cornerstone subsystems">
+                <li><button type="button" data-part="turret" disabled><strong>Turret and claw</strong><span>Turret with a differential wrist to line the claw up with a sample</span></button></li>
+                <li><button type="button" data-part="extension" disabled><strong>Pivoting extension</strong><span>A 60 RPM motor tilts the slides. The high-basket setting reaches 739 mm</span></button></li>
+                <li><button type="button" data-part="odometry" disabled><strong>Odometry</strong><span>Two tracking wheels and a goBILDA Pinpoint computer</span></button></li>
+                <li><button type="button" data-part="drive" disabled><strong>Drivetrain</strong><span>Four 435 RPM motors on mecanum wheels, with clutches for climbing</span></button></li>
+              </ul>
+              <dl class="fleet-specs"><div><dt>Motors</dt><dd class="mono">7</dd></div><div><dt>Servos</dt><dd class="mono">8</dd></div><div><dt>Vision</dt><dd class="mono">Limelight 3A</dd></div><div><dt>Autonomous</dt><dd class="mono">Pedro Pathing</dd></div><div><dt>CAD</dt><dd class="mono">1,418 parts</dd></div></dl>
+            </div>
+          </article>
+
+          <div class="fleet-results">
+            <h3>2024–25 season results</h3>
+            <ul>
+              <li><span class="mono">2025-04-05</span><span>New England Premier Event, Courville Division</span><span>Inspire Award, 3rd Place</span></li>
+              <li><span class="mono">2025-02-16</span><span>North Carolina Championship</span><span>Inspire Award, 3rd Place · Dean’s List Finalists</span></li>
+              <li><span class="mono">2025-02-09</span><span>Ascend Leadership Academy Qualifier</span><span>Inspire Award, 2nd Place</span></li>
+              <li><span class="mono">2025-01-18</span><span>Thales Academy Rolesville</span><span>Motivate Award · Winning Alliance, 1st Team Selected</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section fleet-season" id="centerstage" aria-labelledby="centerstage-title">
+        <div class="wrap">
+          <div class="fleet-head">
+            <h2 id="centerstage-title" data-wire-node>CENTERSTAGE</h2>
+            <span class="mono">2023–24</span>
+          </div>
+
+          <article class="fleet-robot" id="summit" data-robot aria-labelledby="summit-title">
+            <figure class="fleet-figure" data-robot-model="models/summit.glb?v=1" data-view="1,0.5,1" data-label="3D model of Summit">
+              <div class="fleet-stage" data-stage>
+                <img src="img/photos/robots/summit.jpg" width="1600" height="1200" alt="CAD render of Summit, our 2023–24 CENTERSTAGE robot" loading="lazy">
+                <button class="btn btn-primary fleet-open" type="button" data-open hidden>Explore Summit in 3D</button>
+              </div>
+              <figcaption>
+                <span class="mono" role="status" data-status></span>
+                <div class="fleet-tools" data-tools hidden>
+                  <button type="button" data-action="in" aria-label="Zoom in">+</button>
+                  <button type="button" data-action="out" aria-label="Zoom out">−</button>
+                  <button type="button" data-action="reset">Reset</button>
+                  <button type="button" data-action="close">Close</button>
+                </div>
+              </figcaption>
+            </figure>
+            <div class="fleet-info">
+              <h3 id="summit-title">Summit</h3>
+              <p>Summit sweeps pixels in with a front intake, then lifts them on angled slides and places them on the backdrop with a rotating claw. A launcher on the side sends the paper drone at the end of the match.</p>
+              <ul class="fleet-parts" aria-label="Summit subsystems">
+                <li><button type="button" data-part="intake" disabled><strong>Intake</strong><span>Spinning intake that folds out from the front</span></button></li>
+                <li><button type="button" data-part="claw" disabled><strong>Rotating claw</strong><span>Turns pixels to line them up on the backdrop</span></button></li>
+                <li><button type="button" data-part="lift" disabled><strong>Lift and arm</strong><span>Two sets of angled slides carry the scoring arm</span></button></li>
+                <li><button type="button" data-part="drone" disabled><strong>Drone launcher</strong><span>Servo-released launcher for the endgame</span></button></li>
+                <li><button type="button" data-part="odometry" disabled><strong>Odometry</strong><span>Three tracking wheels with through-bore encoders</span></button></li>
+                <li><button type="button" data-part="drive" disabled><strong>Drivetrain</strong><span>Four 435 RPM motors on mecanum wheels</span></button></li>
+              </ul>
+              <dl class="fleet-specs"><div><dt>Motors</dt><dd class="mono">7</dd></div><div><dt>CAD</dt><dd class="mono">1,201 parts</dd></div></dl>
+            </div>
+          </article>
+
+          <div class="fleet-results">
+            <h3>2023–24 season results</h3>
+            <ul>
+              <li><span class="mono">2024-02-24</span><span>North Carolina State Championship</span><span>Think Award</span></li>
+              <li><span class="mono">2024-02-03</span><span>Southern Guilford High School Qualifier</span><span>Think Award · Finalist Alliance Captain</span></li>
+              <li><span class="mono">2024-01-14</span><span>Ascend Leadership Academy Qualifier</span><span><strong>Inspire Award</strong> · Winning Alliance Captain · Innovate Award, 3rd Place</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER / TITLE BLOCK ============ -->
+    <footer class="site-footer" data-wire-end>
+      <div class="wrap">
+        <div class="footer-block">
+          <div class="fb-cell fb-name">
+            <img class="fb-logo" src="img/logo.png" width="326" height="400" alt="">
+            <span class="fb-label">Team</span>
+            <span class="fb-title">Cut the <b>Red Wire</b></span>
+            <span class="mono">FTC 6078 · Apex, NC</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Contact</span>
+            <a href="mailto:6078ctrw@gmail.com">6078ctrw@gmail.com</a>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Location</span>
+            <span>Apex, North Carolina</span>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Follow</span>
+            <ul class="fb-links">
+              <li><a class="fb-social soc-ig" href="https://www.instagram.com/6078.ftc/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg><span class="soc-text"><span>Instagram</span><span class="mono">@6078.ftc</span></span></a></li>
+              <li><a class="fb-social soc-yt" href="https://www.youtube.com/@FTC6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span class="soc-text"><span>YouTube</span><span class="mono">@FTC6078</span></span></a></li>
+              <li><a class="fb-social soc-gh" href="https://github.com/CTRW6078" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#181717"/><path d="M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="soc-text"><span>GitHub</span><span class="mono">CTRW6078</span></span></a></li>
+              <li><a class="fb-social soc-linkedin" href="https://www.linkedin.com/in/cut-the-red-wire-311598385/" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><circle cx="5.8" cy="5.8" r="1.9" fill="#fff"/><path fill="#fff" d="M4.2 9h3.2v11H4.2zM10 9h3.1v1.5c.6-1.1 1.8-1.8 3.4-1.8 3 0 4 1.9 4 5V20h-3.3v-5.8c0-1.6-.4-2.6-1.8-2.6-1.5 0-2.1 1-2.1 2.7V20H10z"/></svg><span class="soc-text"><span>LinkedIn</span><span class="mono">Cut The Red Wire</span></span></a></li>
+            </ul>
+          </div>
+          <div class="fb-cell">
+            <span class="fb-label">Results</span>
+            <ul class="fb-links">
+              <li><a href="https://ftc-events.firstinspires.org/team/6078" rel="noopener">FTC Events</a></li>
+              <li><a href="https://ftcscout.org/teams/6078" rel="noopener">FTCScout</a></li>
+              <li><a href="https://ftcstats.org/2026/north_carolina.html" rel="noopener">FTCStats</a></li>
+            </ul>
+          </div>
+          <div class="fb-cell fb-meta">
+            <span class="fb-label">A Team of Apex Maker Club</span>
+            <a href="https://apexmakerclub.org/" rel="noopener">apexmakerclub.org</a>
+            <a href="search.html">Search site</a>
+            <a href="#start">Back to top ↑</a>
+            <span class="mono">© 2026 Cut the Red Wire</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/site.js?v=20261220season" defer></script>
+  <script src="js/robot-viewer.js?v=1" defer></script>
+</body>
+</html>
